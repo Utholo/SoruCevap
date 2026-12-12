@@ -1,0 +1,1984 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Giriş</title>
+
+  <script>
+    window.SITE_AYARLARI = {
+      girisSekmeBasligi: "Giriş",
+      baslik: "Bana Sor",
+      altBaslik: "Giriş yok, isim yok. Aklındakini yaz.",
+      cevapEtiketi: "Cevap",
+      kapaliMesaj: "Şu an yeni soru almıyorum. Önceki cevaplara aşağıdan bakabilirsin.",
+      altBilgiNotu: "İsim, IP veya cihaz bilgisi tutulmaz.",
+      karakterSiniri: 500,
+      beklemeSuresiSn: 20
+    };
+
+    window.FIREBASE_AYARLARI = {
+      apiKey: "AIzaSyBlkC20WL0DHfz0qKcIJEQ5LC3SdpauWQ8",
+      authDomain: "soru-6d975.firebaseapp.com",
+      projectId: "soru-6d975",
+      storageBucket: "soru-6d975.firebasestorage.app",
+      messagingSenderId: "118128560889",
+      appId: "1:118128560889:web:5e5f7c6fae67a2bdd33028"
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #f7f6f3;
+      --surface: #ffffff;
+      --surface-muted: #f1efe9;
+      --border: #e4e2da;
+      --border-strong: #cfcbb9;
+      --text: #1c1b19;
+      --muted: #6e6a62;
+      --accent: #1c1b19;
+      --accent-text: #ffffff;
+      --danger: #991b1b;
+      --danger-bg: #fef2f2;
+      --danger-border: #fecaca;
+      --warn-text: #78350f;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --ok-text: #14532d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .gate-wrap {
+      min-height: 82vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gate-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 22px;
+    }
+
+    .gate-title {
+      margin: 0 0 14px;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .gate-error-box {
+      text-align: center;
+      padding: 28px 16px;
+    }
+
+    .gate-error-big {
+      margin: 0 0 10px;
+      font-size: clamp(34px, 9.5vw, 52px);
+      font-weight: 900;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--danger);
+      text-transform: uppercase;
+    }
+
+    .gate-error-sub {
+      margin: 0 0 24px;
+      font-size: clamp(28px, 8vw, 42px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      text-transform: uppercase;
+    }
+
+    header {
+      margin: 8px 0 22px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 26px;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: var(--radius);
+      padding: 13px 15px;
+      font-size: 13.5px;
+      margin-bottom: 14px;
+    }
+
+    textarea,
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 11px 12px;
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    textarea {
+      min-height: 108px;
+      resize: vertical;
+    }
+
+    textarea:focus,
+    input:focus {
+      border-color: var(--text);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: flex-end;
+      margin: 6px 2px 12px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field-group {
+      margin-bottom: 12px;
+    }
+
+    .segmented {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .seg-btn {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 10px 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn.active {
+      background: var(--surface);
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .hint-text {
+      margin: 0 0 14px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-danger-solid {
+      background: var(--danger);
+      color: #ffffff;
+      border: 1px solid var(--danger);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .link-banner {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 8px;
+      padding: 9px 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: var(--surface);
+      border-color: var(--text);
+      color: var(--text);
+    }
+
+    .qa-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+
+    .qa-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .tag-ok {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .tag-warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .qa-date {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .qa-question {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 500;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .qa-answer {
+      margin-top: 12px;
+      padding: 11px 13px;
+      background: var(--surface-muted);
+      border-left: 2px solid var(--text);
+      border-radius: 4px 8px 8px 4px;
+      font-size: 14.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .qa-answer-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 28px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .text-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      color: var(--muted);
+      font-size: 12.5px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .admin-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .error-text {
+      color: var(--danger);
+      font-size: 13px;
+      margin: 10px 0 0;
+    }
+
+    .secret-wrap {
+      margin: 10px 0 12px;
+    }
+
+    .secret-box {
+      margin-top: 8px;
+      padding: 9px 11px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      font-size: 12.5px;
+      color: var(--text);
+    }
+
+    .admin-warn {
+      margin: 8px 0 0;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      font-size: 12.5px;
+    }
+
+    .group-row {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: var(--surface-muted);
+    }
+
+    .group-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .code-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .renew-box {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%) translateY(14px);
+      background: var(--text);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s, transform 0.18s;
+      z-index: 999;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="setupWarning" class="notice-box hidden">
+      <strong>Kurulum tamamlanmadı:</strong> <code>index.html</code> dosyasının en üstündeki
+      <code>FIREBASE_AYARLARI</code> bilgilerini doldurman gerekiyor.
+    </div>
+
+    <section id="gateView" class="gate-wrap hidden">
+      <div id="gateFormBox" class="gate-card">
+        <h2 class="gate-title">Kodu Gir</h2>
+        <form id="gateForm">
+          <div class="field-group">
+            <input
+              id="gateCodeInput"
+              type="text"
+              placeholder="Erişim kodu"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+            />
+          </div>
+          <button type="submit" id="gateSubmitBtn" class="btn-primary">Devam et</button>
+          <p id="gateCheckingMsg" class="hint-text hidden" style="margin: 10px 0 0;">Kontrol ediliyor...</p>
+        </form>
+      </div>
+
+      <div id="gateErrorBox" class="gate-card gate-error-box hidden">
+        <p class="gate-error-big">KOD YANLIS</p>
+        <p class="gate-error-sub">SEN KIMSIN</p>
+        <button type="button" id="gateRetryBtn" class="btn-secondary">Tekrar dene</button>
+      </div>
+    </section>
+
+    <main id="publicView" class="hidden">
+      <header>
+        <h1 id="siteTitle">Bana Sor</h1>
+        <p id="siteSubtitle" class="subtitle"></p>
+      </header>
+
+      <section id="questionFormCard" class="card">
+        <textarea id="questionInput" placeholder="Sorunu buraya yaz..."></textarea>
+        <div class="meta-row">
+          <span id="charCount">0 / 500</span>
+        </div>
+
+        <span class="field-label">Cevabı kimler görsün?</span>
+        <div class="segmented">
+          <button type="button" id="visPrivateBtn" class="seg-btn active">Sadece bana özel</button>
+          <button type="button" id="visPublicBtn" class="seg-btn">Herkese açık</button>
+        </div>
+        <p id="visHint" class="hint-text">Cevabı yalnızca sen ve kişisel linkin üzerinden görebilirsin.</p>
+
+        <button type="button" id="submitBtn" class="btn-primary">Gönder</button>
+      </section>
+
+      <section id="closedNoticeCard" class="notice-box hidden">
+        <span id="closedNoticeText"></span>
+      </section>
+
+      <section id="linkBanner" class="link-banner">
+        <span>Cevabını kaybetmemek için kişisel arşiv linkini kopyalayıp kendine kaydet.</span>
+        <button type="button" id="copyLinkBtn" class="btn-secondary">Linki kopyala</button>
+      </section>
+
+      <div class="tabs-bar">
+        <div class="tabs">
+          <button type="button" id="tabMine" class="tab-btn active">
+            Benim Sorularım (<span id="mineCount">0</span>)
+          </button>
+          <button type="button" id="tabPublic" class="tab-btn">
+            Herkese Açık (<span id="publicCount">0</span>)
+          </button>
+        </div>
+        <button type="button" id="refreshBtn" class="btn-secondary">Yenile</button>
+      </div>
+
+      <section id="mineList"></section>
+      <section id="publicList" class="hidden"></section>
+
+      <footer>
+        <span id="footerNote"></span>
+        <button type="button" id="changeCodeBtn" class="text-btn">Kodu değiştir</button>
+      </footer>
+    </main>
+
+    <section id="adminView" class="hidden">
+      <div class="admin-top">
+        <button type="button" id="backToSiteBtn" class="btn-secondary">Siteye dön</button>
+        <div id="adminActionsTop" class="row-actions hidden">
+          <button type="button" id="adminRefreshBtn" class="btn-secondary">Yenile</button>
+          <button type="button" id="adminLogoutBtn" class="btn-secondary">Çıkış</button>
+        </div>
+      </div>
+
+      <div id="adminLoginBox" class="card">
+        <h2>Yönetici Girişi</h2>
+        <p class="subtitle" style="margin-bottom: 14px;">
+          Yetkili yönetici e-posta ve şifren ile giriş yap.
+        </p>
+        <form id="adminLoginForm">
+          <div class="field-group">
+            <label class="field-label" for="adminEmail">E-posta</label>
+            <input id="adminEmail" type="email" autocomplete="email" required />
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adminPassword">Şifre</label>
+            <input id="adminPassword" type="password" autocomplete="current-password" required />
+          </div>
+          <button type="submit" id="adminLoginBtn" class="btn-primary">Giriş Yap</button>
+          <p id="adminLoginError" class="error-text hidden"></p>
+        </form>
+      </div>
+
+      <div id="adminPanelBox" class="hidden">
+        <div class="tabs-bar">
+          <div class="tabs">
+            <button type="button" id="adminTabPending" class="tab-btn active">
+              Bekleyen (<span id="adminPendingCount">0</span>)
+            </button>
+            <button type="button" id="adminTabAnswered" class="tab-btn">
+              Cevaplanan (<span id="adminAnsweredCount">0</span>)
+            </button>
+            <button type="button" id="adminTabSettings" class="tab-btn">
+              Ayarlar &amp; Kodlar
+            </button>
+          </div>
+        </div>
+
+        <section id="adminQuestionsSection">
+          <div id="adminList"></div>
+        </section>
+
+        <section id="adminSettingsSection" class="hidden">
+          <div class="card">
+            <h3>Soru Alımı Durumu</h3>
+            <p id="acceptingStatusText" class="subtitle" style="margin-bottom: 12px;"></p>
+            <button type="button" id="toggleAcceptingBtn" class="btn-primary" style="margin-bottom: 14px;"></button>
+
+            <div class="field-group">
+              <label class="field-label" for="closedMsgInput">Kapalıyken ziyaretçiye gösterilecek mesaj</label>
+              <textarea id="closedMsgInput" style="min-height: 74px;"></textarea>
+            </div>
+            <button type="button" id="saveClosedMsgBtn" class="btn-secondary">Mesajı kaydet</button>
+          </div>
+
+          <div class="card">
+            <h3>Grup Kodları</h3>
+            <p class="hint-text">
+              Her arkadaş ortamı için ayrı kod ekleyebilirsin. Kodlar en az 3 karakter olmalı; sadece İngilizce harf, rakam, tire (-) ve alt çizgi (_) içerebilir (büyük/küçük harf fark etmez).
+            </p>
+            <div class="field-group">
+              <label class="field-label" for="newGroupLabel">Grup adı (sadece sen görürsün)</label>
+              <input id="newGroupLabel" type="text" placeholder="Örn: Yakın Çevre" maxlength="40" />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="newGroupCode">Grup kodu</label>
+              <input id="newGroupCode" type="text" placeholder="Örn: kahve42" maxlength="32" autocapitalize="none" spellcheck="false" />
+            </div>
+            <button type="button" id="addGroupBtn" class="btn-primary">Yeni grup kodu ekle</button>
+
+            <div class="divider"></div>
+            <div id="groupList"></div>
+          </div>
+
+          <div class="card">
+            <h3>Dışa Aktarma ve Veri Temizleme</h3>
+            <p class="hint-text">Tüm soru ve cevaplarını telefonuna yedekleyebilir veya veritabanından topluca temizleyebilirsin.</p>
+            <div class="row-actions" style="margin-bottom: 14px;">
+              <button type="button" id="exportTxtBtn" class="btn-secondary">Metin olarak indir (.txt)</button>
+              <button type="button" id="exportJsonBtn" class="btn-secondary">Tam yedek indir (.json)</button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="row-actions">
+              <button type="button" id="bulkModePendingBtn" class="btn-danger">Bekleyenleri sil</button>
+              <button type="button" id="bulkModeAllBtn" class="btn-danger">Tüm soru-cevapları kalıcı sil</button>
+            </div>
+
+            <div id="bulkConfirmBox" class="hidden" style="margin-top: 12px;">
+              <p id="bulkConfirmLabel" class="error-text" style="margin: 0 0 8px;"></p>
+              <div class="field-group">
+                <input id="bulkConfirmInput" type="text" placeholder="Onaylamak için SIL yaz" autocomplete="off" />
+              </div>
+              <div class="row-actions">
+                <button type="button" id="bulkExecuteBtn" class="btn-danger-solid">Kalıcı olarak sil</button>
+                <button type="button" id="bulkCancelBtn" class="btn-secondary">Vazgeç</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      collectionGroup,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      writeBatch,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+    import {
+      getAuth,
+      signInAnonymously,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    const CFG = window.SITE_AYARLARI;
+    const FB_CFG = window.FIREBASE_AYARLARI;
+    const MAX_LEN = Math.min(Math.max(Number(CFG.karakterSiniri) || 500, 20), 500);
+    const COOLDOWN_SEC = Math.max(Number(CFG.beklemeSuresiSn) || 20, 5);
+    const STORAGE_TOKEN_KEY = "anonim_qa_asker_token_v1";
+    const STORAGE_CODE_KEY = "anonim_qa_access_code_v1";
+
+    document.getElementById("siteTitle").textContent = CFG.baslik;
+    document.getElementById("siteSubtitle").textContent = CFG.altBaslik;
+    document.getElementById("footerNote").textContent = CFG.altBilgiNotu;
+    document.getElementById("closedNoticeText").textContent = CFG.kapaliMesaj;
+
+    const questionInput = document.getElementById("questionInput");
+    const charCount = document.getElementById("charCount");
+    questionInput.maxLength = MAX_LEN;
+    charCount.textContent = `0 / ${MAX_LEN}`;
+
+    const isConfigured =
+      FB_CFG &&
+      FB_CFG.apiKey &&
+      !FB_CFG.apiKey.startsWith("BURAYA_") &&
+      FB_CFG.projectId &&
+      !FB_CFG.projectId.startsWith("BURAYA_");
+
+    if (!isConfigured) {
+      document.getElementById("setupWarning").classList.remove("hidden");
+    }
+
+    let app = null;
+    let db = null;
+    let auth = null;
+
+    if (isConfigured) {
+      app = initializeApp(FB_CFG);
+      db = getFirestore(app);
+      auth = getAuth(app);
+    }
+
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeCode(raw) {
+      return String(raw || "").trim().replace(/İ/g, "i").toLowerCase();
+    }
+
+    function isValidCodeFormat(code) {
+      return /^[a-z0-9_-]{3,32}$/.test(code);
+    }
+
+    function formatDate(ts) {
+      if (!ts || typeof ts.toDate !== "function") return "Az önce";
+      return ts.toDate().toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function tsMillis(ts) {
+      return ts && typeof ts.toMillis === "function" ? ts.toMillis() : 0;
+    }
+
+    function generateSecureToken() {
+      if (window.crypto && typeof window.crypto.randomUUID === "function") {
+        return window.crypto.randomUUID();
+      }
+      const bytes = new Uint8Array(18);
+      window.crypto.getRandomValues(bytes);
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function initAskerToken() {
+      const params = new URLSearchParams(window.location.search);
+      const urlToken = (params.get("k") || "").trim();
+
+      if (/^[a-zA-Z0-9_-]{32,64}$/.test(urlToken)) {
+        try { localStorage.setItem(STORAGE_TOKEN_KEY, urlToken); } catch (_) {}
+        return urlToken;
+      }
+
+      let saved = "";
+      try { saved = localStorage.getItem(STORAGE_TOKEN_KEY) || ""; } catch (_) {}
+      if (/^[a-zA-Z0-9_-]{32,64}$/.test(saved)) return saved;
+
+      const fresh = generateSecureToken();
+      try { localStorage.setItem(STORAGE_TOKEN_KEY, fresh); } catch (_) {}
+      return fresh;
+    }
+
+    const askerToken = initAskerToken();
+
+    function getPersonalLink() {
+      const base = window.location.origin + window.location.pathname;
+      return `${base}?k=${encodeURIComponent(askerToken)}`;
+    }
+
+    const gateView = document.getElementById("gateView");
+    const gateFormBox = document.getElementById("gateFormBox");
+    const gateErrorBox = document.getElementById("gateErrorBox");
+    const gateCodeInput = document.getElementById("gateCodeInput");
+    const gateSubmitBtn = document.getElementById("gateSubmitBtn");
+    const gateCheckingMsg = document.getElementById("gateCheckingMsg");
+    const publicView = document.getElementById("publicView");
+    const adminView = document.getElementById("adminView");
+
+    let gateUnlocked = false;
+    let verifiedGroupCode = "";
+    let authInitialized = false;
+
+    function showGateForm() {
+      gateUnlocked = false;
+      verifiedGroupCode = "";
+      document.title = CFG.girisSekmeBasligi;
+      publicView.classList.add("hidden");
+      adminView.classList.add("hidden");
+      gateView.classList.remove("hidden");
+      gateErrorBox.classList.add("hidden");
+      gateFormBox.classList.remove("hidden");
+      gateCheckingMsg.classList.add("hidden");
+      gateSubmitBtn.disabled = false;
+    }
+
+    function showGateWrongCode() {
+      gateUnlocked = false;
+      verifiedGroupCode = "";
+      try { localStorage.removeItem(STORAGE_CODE_KEY); } catch (_) {}
+      document.title = CFG.girisSekmeBasligi;
+      publicView.classList.add("hidden");
+      adminView.classList.add("hidden");
+      gateView.classList.remove("hidden");
+      gateFormBox.classList.add("hidden");
+      gateErrorBox.classList.remove("hidden");
+    }
+
+    async function verifyAndUnlock(rawCode, silent = false) {
+      const code = normalizeCode(rawCode);
+      if (!db || !auth) {
+        if (!silent) showToast("Önce Firebase ayarları yapılmalı.");
+        return false;
+      }
+
+      if (!isValidCodeFormat(code)) {
+        if (!silent) showGateWrongCode();
+        else showGateForm();
+        return false;
+      }
+
+      gateSubmitBtn.disabled = true;
+      gateCheckingMsg.classList.remove("hidden");
+
+      try {
+        if (!auth.currentUser) {
+          await signInAnonymously(auth);
+        }
+
+        const codeSnap = await getDoc(doc(db, "access_codes", code));
+        if (!codeSnap.exists() || codeSnap.data().active !== true) {
+          if (!silent) showGateWrongCode();
+          else {
+            try { localStorage.removeItem(STORAGE_CODE_KEY); } catch (_) {}
+            showGateForm();
+          }
+          return false;
+        }
+
+        await setDoc(doc(db, "sessions", auth.currentUser.uid), {
+          code: code,
+          updatedAt: serverTimestamp()
+        });
+
+        verifiedGroupCode = code;
+        gateUnlocked = true;
+        try { localStorage.setItem(STORAGE_CODE_KEY, code); } catch (_) {}
+
+        gateView.classList.add("hidden");
+        publicView.classList.remove("hidden");
+        document.title = CFG.baslik;
+
+        await loadVisitorAll();
+        return true;
+      } catch (err) {
+        console.error(err);
+        if (!silent) {
+          if (err && err.code === "permission-denied") {
+            showGateWrongCode();
+          } else {
+            gateSubmitBtn.disabled = false;
+            gateCheckingMsg.classList.add("hidden");
+            showToast("Bağlantı hatası. Anonymous girişin açık olduğundan emin ol.");
+          }
+        } else {
+          showGateForm();
+        }
+        return false;
+      }
+    }
+
+    document.getElementById("gateForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await verifyAndUnlock(gateCodeInput.value, false);
+    });
+
+    document.getElementById("gateRetryBtn").addEventListener("click", () => {
+      gateCodeInput.value = "";
+      showGateForm();
+      gateCodeInput.focus();
+    });
+
+    document.getElementById("changeCodeBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(STORAGE_CODE_KEY); } catch (_) {}
+      gateCodeInput.value = "";
+      showGateForm();
+      gateCodeInput.focus();
+    });
+
+    async function syncRoute() {
+      const isAdminRoute = window.location.hash === "#admin";
+      if (isAdminRoute) {
+        gateView.classList.add("hidden");
+        publicView.classList.add("hidden");
+        adminView.classList.remove("hidden");
+        document.title = "Yönetici";
+        return;
+      }
+
+      adminView.classList.add("hidden");
+      if (gateUnlocked) {
+        gateView.classList.add("hidden");
+        publicView.classList.remove("hidden");
+        document.title = CFG.baslik;
+        return;
+      }
+
+      showGateForm();
+      if (authInitialized && isConfigured) {
+        let savedCode = "";
+        try { savedCode = localStorage.getItem(STORAGE_CODE_KEY) || ""; } catch (_) {}
+        if (savedCode) {
+          await verifyAndUnlock(savedCode, true);
+        }
+      }
+    }
+
+    window.addEventListener("hashchange", syncRoute);
+    document.getElementById("backToSiteBtn").addEventListener("click", () => {
+      window.location.hash = "";
+    });
+
+    const visPrivateBtn = document.getElementById("visPrivateBtn");
+    const visPublicBtn = document.getElementById("visPublicBtn");
+    const visHint = document.getElementById("visHint");
+    const submitBtn = document.getElementById("submitBtn");
+    const questionFormCard = document.getElementById("questionFormCard");
+    const closedNoticeCard = document.getElementById("closedNoticeCard");
+    const closedNoticeText = document.getElementById("closedNoticeText");
+
+    let selectedVisibility = "private";
+    let cooldownInterval = null;
+
+    questionInput.addEventListener("input", () => {
+      charCount.textContent = `${questionInput.value.length} / ${MAX_LEN}`;
+    });
+
+    function setVisibility(mode) {
+      selectedVisibility = mode;
+      visPrivateBtn.classList.toggle("active", mode === "private");
+      visPublicBtn.classList.toggle("active", mode === "public");
+      visHint.textContent =
+        mode === "private"
+          ? "Cevabı yalnızca sen ve kişisel linkin üzerinden görebilirsin."
+          : "Cevaplandığında siteye giren herkes okuyabilir.";
+    }
+
+    visPrivateBtn.addEventListener("click", () => setVisibility("private"));
+    visPublicBtn.addEventListener("click", () => setVisibility("public"));
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const link = getPersonalLink();
+      try {
+        await navigator.clipboard.writeText(link);
+        showToast("Kopyalandı.");
+      } catch (_) {
+        window.prompt("Kişisel arşiv linkin:", link);
+      }
+    });
+
+    function startCooldown(seconds) {
+      let left = seconds;
+      submitBtn.disabled = true;
+      submitBtn.textContent = `Yeni soru için ${left} sn`;
+      clearInterval(cooldownInterval);
+      cooldownInterval = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(cooldownInterval);
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Gönder";
+        } else {
+          submitBtn.textContent = `Yeni soru için ${left} sn`;
+        }
+      }, 1000);
+    }
+
+    function handleVisitorPermissionError(err) {
+      if (err && err.code === "permission-denied") {
+        showGateWrongCode();
+        return true;
+      }
+      return false;
+    }
+
+    submitBtn.addEventListener("click", async () => {
+      if (!db || !verifiedGroupCode) return;
+      const text = questionInput.value.trim();
+      if (text.length < 2) {
+        showToast("Lütfen en az 2 karakter yaz.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Gönderiliyor...";
+
+      try {
+        await addDoc(collection(db, "inboxes", askerToken, "questions"), {
+          question: text,
+          visibilityPref: selectedVisibility,
+          status: "pending",
+          answer: "",
+          isPublic: false,
+          createdAt: serverTimestamp(),
+          answeredAt: null,
+          askerToken: askerToken,
+          groupCode: verifiedGroupCode
+        });
+
+        questionInput.value = "";
+        charCount.textContent = `0 / ${MAX_LEN}`;
+        showToast("Sorun gönderildi.");
+        switchVisitorTab("mine");
+        await loadMyQuestions();
+        startCooldown(COOLDOWN_SEC);
+      } catch (err) {
+        console.error(err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Gönder";
+        if (err && err.code === "permission-denied") {
+          try {
+            const sSnap = await getDoc(doc(db, "site_config", "settings"));
+            if (sSnap.exists() && sSnap.data().acceptingQuestions === false) {
+              await loadVisitorSiteSettings();
+              showToast("Şu an yeni soru alımı kapalı.");
+              return;
+            }
+          } catch (innerErr) {
+            if (handleVisitorPermissionError(innerErr)) return;
+          }
+          showGateWrongCode();
+        } else {
+          showToast("Gönderilemedi. İnternet bağlantını kontrol et.");
+        }
+      }
+    });
+
+    const tabMine = document.getElementById("tabMine");
+    const tabPublic = document.getElementById("tabPublic");
+    const mineList = document.getElementById("mineList");
+    const publicList = document.getElementById("publicList");
+
+    function switchVisitorTab(tab) {
+      const isMine = tab === "mine";
+      tabMine.classList.toggle("active", isMine);
+      tabPublic.classList.toggle("active", !isMine);
+      mineList.classList.toggle("hidden", !isMine);
+      publicList.classList.toggle("hidden", isMine);
+    }
+
+    tabMine.addEventListener("click", () => switchVisitorTab("mine"));
+    tabPublic.addEventListener("click", () => switchVisitorTab("public"));
+
+    async function loadVisitorSiteSettings() {
+      if (!db) return;
+      try {
+        const snap = await getDoc(doc(db, "site_config", "settings"));
+        const accepting = !snap.exists() || snap.data().acceptingQuestions !== false;
+        const msg = (snap.exists() && snap.data().closedMessage) || CFG.kapaliMesaj;
+        closedNoticeText.textContent = msg;
+        questionFormCard.classList.toggle("hidden", !accepting);
+        closedNoticeCard.classList.toggle("hidden", accepting);
+      } catch (err) {
+        console.error(err);
+        handleVisitorPermissionError(err);
+      }
+    }
+
+    async function loadMyQuestions() {
+      if (!db) return;
+      mineList.innerHTML = `<div class="empty-state">Yükleniyor...</div>`;
+      try {
+        const snap = await getDocs(collection(db, "inboxes", askerToken, "questions"));
+        const items = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+        document.getElementById("mineCount").textContent = items.length;
+
+        if (!items.length) {
+          mineList.innerHTML = `<div class="empty-state">Henüz bir soru göndermedin.</div>`;
+          return;
+        }
+
+        mineList.innerHTML = items
+          .map((item) => {
+            const answered = item.status === "answered" && item.answer;
+            let badgeHtml = `<span class="tag tag-warn">Cevap bekleniyor</span>`;
+            if (answered) {
+              badgeHtml = item.isPublic
+                ? `<span class="tag tag-ok">Herkese açık</span>`
+                : `<span class="tag">Sadece sana özel</span>`;
+            }
+
+            const answerHtml = answered
+              ? `<div class="qa-answer">
+                   <span class="qa-answer-label">${escapeHtml(CFG.cevapEtiketi)}</span>
+                   ${escapeHtml(item.answer)}
+                 </div>`
+              : "";
+
+            return `
+              <article class="qa-card">
+                <div class="qa-head">
+                  ${badgeHtml}
+                  <span class="qa-date">${escapeHtml(formatDate(item.createdAt))}</span>
+                </div>
+                <p class="qa-question">${escapeHtml(item.question)}</p>
+                ${answerHtml}
+              </article>`;
+          })
+          .join("");
+      } catch (err) {
+        console.error(err);
+        if (!handleVisitorPermissionError(err)) {
+          mineList.innerHTML = `<div class="empty-state">Soruların yüklenemedi.</div>`;
+        }
+      }
+    }
+
+    async function loadPublicQuestions() {
+      if (!db) return;
+      publicList.innerHTML = `<div class="empty-state">Yükleniyor...</div>`;
+      try {
+        const snap = await getDocs(collection(db, "public_qa"));
+        const items = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .sort((a, b) => tsMillis(b.answeredAt) - tsMillis(a.answeredAt));
+
+        document.getElementById("publicCount").textContent = items.length;
+
+        if (!items.length) {
+          publicList.innerHTML = `<div class="empty-state">Henüz yayınlanmış bir cevap yok.</div>`;
+          return;
+        }
+
+        publicList.innerHTML = items
+          .map(
+            (item) => `
+          <article class="qa-card">
+            <div class="qa-head">
+              <span class="tag tag-ok">Herkese açık</span>
+              <span class="qa-date">${escapeHtml(formatDate(item.answeredAt || item.createdAt))}</span>
+            </div>
+            <p class="qa-question">${escapeHtml(item.question)}</p>
+            <div class="qa-answer">
+              <span class="qa-answer-label">${escapeHtml(CFG.cevapEtiketi)}</span>
+              ${escapeHtml(item.answer)}
+            </div>
+          </article>`
+          )
+          .join("");
+      } catch (err) {
+        console.error(err);
+        if (!handleVisitorPermissionError(err)) {
+          publicList.innerHTML = `<div class="empty-state">Cevaplar yüklenemedi.</div>`;
+        }
+      }
+    }
+
+    async function loadVisitorAll() {
+      await Promise.all([loadVisitorSiteSettings(), loadMyQuestions(), loadPublicQuestions()]);
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", async () => {
+      showToast("Yenileniyor...");
+      await loadVisitorAll();
+    });
+
+    const adminLoginBox = document.getElementById("adminLoginBox");
+    const adminPanelBox = document.getElementById("adminPanelBox");
+    const adminActionsTop = document.getElementById("adminActionsTop");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const adminList = document.getElementById("adminList");
+    const adminTabPending = document.getElementById("adminTabPending");
+    const adminTabAnswered = document.getElementById("adminTabAnswered");
+    const adminTabSettings = document.getElementById("adminTabSettings");
+    const adminQuestionsSection = document.getElementById("adminQuestionsSection");
+    const adminSettingsSection = document.getElementById("adminSettingsSection");
+
+    let adminItems = [];
+    let adminCodeMetaMap = {};
+    let activeGroups = [];
+    let siteSettings = { acceptingQuestions: true, closedMessage: CFG.kapaliMesaj };
+    let adminTab = "pending";
+    let bulkDeleteMode = null;
+
+    function switchAdminTab(tab) {
+      adminTab = tab;
+      adminTabPending.classList.toggle("active", tab === "pending");
+      adminTabAnswered.classList.toggle("active", tab === "answered");
+      adminTabSettings.classList.toggle("active", tab === "settings");
+      adminQuestionsSection.classList.toggle("hidden", tab === "settings");
+      adminSettingsSection.classList.toggle("hidden", tab !== "settings");
+      if (tab !== "settings") renderAdminQuestions();
+    }
+
+    adminTabPending.addEventListener("click", () => switchAdminTab("pending"));
+    adminTabAnswered.addEventListener("click", () => switchAdminTab("answered"));
+    adminTabSettings.addEventListener("click", () => switchAdminTab("settings"));
+
+    document.getElementById("adminLoginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!auth) {
+        adminLoginError.textContent = "Firebase ayarları yapılmamış.";
+        adminLoginError.classList.remove("hidden");
+        return;
+      }
+      adminLoginError.classList.add("hidden");
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+      const btn = document.getElementById("adminLoginBtn");
+      btn.disabled = true;
+      btn.textContent = "Giriş yapılıyor...";
+
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        document.getElementById("adminPassword").value = "";
+      } catch (err) {
+        console.error(err);
+        adminLoginError.textContent = "E-posta veya şifre geçersiz.";
+        adminLoginError.classList.remove("hidden");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Giriş Yap";
+      }
+    });
+
+    document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
+      if (auth) await signOut(auth);
+      gateUnlocked = false;
+      verifiedGroupCode = "";
+      showToast("Çıkış yapıldı.");
+    });
+
+    document.getElementById("adminRefreshBtn").addEventListener("click", async () => {
+      showToast("Yenileniyor...");
+      await loadAdminAll(false);
+    });
+
+    async function loadAdminAll(isAuthCheck = false) {
+      if (!db) return false;
+      try {
+        const [qSnap, metaSnap, settingsSnap] = await Promise.all([
+          getDocs(collectionGroup(db, "questions")),
+          getDocs(collection(db, "admin_code_meta")),
+          getDoc(doc(db, "site_config", "settings"))
+        ]);
+
+        adminItems = qSnap.docs
+          .map((d) => ({ id: d.id, ref: d.ref, ...d.data() }))
+          .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+        adminCodeMetaMap = {};
+        activeGroups = [];
+        metaSnap.docs.forEach((d) => {
+          const data = { code: d.id, ...d.data() };
+          adminCodeMetaMap[d.id] = data;
+          if (!data.archived) activeGroups.push(data);
+        });
+        activeGroups.sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+        siteSettings = {
+          acceptingQuestions: !settingsSnap.exists() || settingsSnap.data().acceptingQuestions !== false,
+          closedMessage: (settingsSnap.exists() && settingsSnap.data().closedMessage) || CFG.kapaliMesaj
+        };
+
+        const pendingCount = adminItems.filter((i) => i.status !== "answered").length;
+        document.getElementById("adminPendingCount").textContent = pendingCount;
+        document.getElementById("adminAnsweredCount").textContent = adminItems.length - pendingCount;
+
+        renderAdminQuestions();
+        renderAdminSettings();
+        return true;
+      } catch (err) {
+        console.error(err);
+        if (isAuthCheck) return false;
+        showToast("Veriler yüklenemedi.");
+        return false;
+      }
+    }
+
+    function describeGroupSource(code) {
+      if (!code) return "Grup kaynağı kaydı yok.";
+      const meta = adminCodeMetaMap[code];
+      if (!meta) return `Kod: ${code}`;
+      const suffix = meta.archived ? " (eski/iptal kod)" : meta.active ? "" : " (durduruldu)";
+      return `Grup: ${meta.label || "Adsız"} | Kod: ${code}${suffix}`;
+    }
+
+    function renderAdminQuestions() {
+      const filtered = adminItems.filter((item) =>
+        adminTab === "pending" ? item.status !== "answered" : item.status === "answered"
+      );
+
+      if (!filtered.length) {
+        adminList.innerHTML = `<div class="empty-state">${
+          adminTab === "pending" ? "Bekleyen soru yok." : "Henüz cevapladığın bir soru yok."
+        }</div>`;
+        return;
+      }
+
+      adminList.innerHTML = "";
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "qa-card";
+
+        const prefTag =
+          item.visibilityPref === "private"
+            ? `<span class="tag">Özel istedi</span>`
+            : `<span class="tag tag-ok">Herkese açık istedi</span>`;
+
+        const isAnswered = item.status === "answered";
+        const currentPub = isAnswered ? Boolean(item.isPublic) : item.visibilityPref === "public";
+
+        card.innerHTML = `
+          <div class="qa-head">
+            ${prefTag}
+            <span class="qa-date">${escapeHtml(formatDate(item.createdAt))}</span>
+          </div>
+          <p class="qa-question">${escapeHtml(item.question)}</p>
+
+          <div class="secret-wrap">
+            <button type="button" class="btn-secondary reveal-src-btn">Grup kaynağını göster</button>
+            <div class="secret-box hidden"></div>
+          </div>
+
+          <textarea class="admin-reply-input" placeholder="Cevabını buraya yaz...">${escapeHtml(item.answer || "")}</textarea>
+          <div class="segmented" style="margin-top: 10px;">
+            <button type="button" class="seg-btn priv-opt ${!currentPub ? "active" : ""}">Sadece sorana özel</button>
+            <button type="button" class="seg-btn pub-opt ${currentPub ? "active" : ""}">Herkese açık yayınla</button>
+          </div>
+          <div class="admin-warn ${item.visibilityPref === "private" && currentPub ? "" : "hidden"}">
+            Dikkat: Soran kişi cevabın yalnızca kendisine özel kalmasını istemişti.
+          </div>
+          <div class="row-actions" style="margin-top: 10px;">
+            <button type="button" class="btn-primary save-btn" style="flex: 1;">${isAnswered ? "Güncelle" : "Kaydet ve Cevapla"}</button>
+            <button type="button" class="btn-danger del-btn">Sil</button>
+          </div>
+        `;
+
+        const revealBtn = card.querySelector(".reveal-src-btn");
+        const secretBox = card.querySelector(".secret-box");
+        let revealed = false;
+
+        revealBtn.addEventListener("click", () => {
+          revealed = !revealed;
+          if (revealed) {
+            secretBox.textContent = describeGroupSource(item.groupCode);
+            secretBox.classList.remove("hidden");
+            revealBtn.textContent = "Kaynağı gizle";
+          } else {
+            secretBox.textContent = "";
+            secretBox.classList.add("hidden");
+            revealBtn.textContent = "Grup kaynağını göster";
+          }
+        });
+
+        let publishPublic = currentPub;
+        const privBtn = card.querySelector(".priv-opt");
+        const pubBtn = card.querySelector(".pub-opt");
+        const warnEl = card.querySelector(".admin-warn");
+        const replyInput = card.querySelector(".admin-reply-input");
+        const saveBtn = card.querySelector(".save-btn");
+        const delBtn = card.querySelector(".del-btn");
+
+        function updateVisUI(val) {
+          publishPublic = val;
+          pubBtn.classList.toggle("active", val);
+          privBtn.classList.toggle("active", !val);
+          warnEl.classList.toggle("hidden", !(item.visibilityPref === "private" && val));
+        }
+
+        privBtn.addEventListener("click", () => updateVisUI(false));
+        pubBtn.addEventListener("click", () => updateVisUI(true));
+
+        saveBtn.addEventListener("click", async () => {
+          const answerText = replyInput.value.trim();
+          if (!answerText) {
+            showToast("Kaydetmek için bir cevap yazmalısın.");
+            return;
+          }
+          saveBtn.disabled = true;
+          saveBtn.textContent = "Kaydediliyor...";
+
+          try {
+            const now = serverTimestamp();
+            const batch = writeBatch(db);
+
+            batch.update(item.ref, {
+              answer: answerText,
+              status: "answered",
+              isPublic: publishPublic,
+              answeredAt: now
+            });
+
+            const publicRef = doc(db, "public_qa", item.id);
+            if (publishPublic) {
+              batch.set(publicRef, {
+                question: item.question,
+                answer: answerText,
+                createdAt: item.createdAt || now,
+                answeredAt: now
+              });
+            } else {
+              batch.delete(publicRef);
+            }
+
+            await batch.commit();
+            showToast(publishPublic ? "Herkese açık yayınlandı." : "Sadece sorana özel kaydedildi.");
+            await loadAdminAll(false);
+          } catch (err) {
+            console.error(err);
+            saveBtn.disabled = false;
+            saveBtn.textContent = isAnswered ? "Güncelle" : "Kaydet ve Cevapla";
+            showToast("Kaydedilemedi.");
+          }
+        });
+
+        delBtn.addEventListener("click", async () => {
+          if (!window.confirm("Bu soru hem senin panelinden hem soran kişinin ekranından kalıcı olarak silinecek. Onaylıyor musun?")) return;
+          delBtn.disabled = true;
+          try {
+            const batch = writeBatch(db);
+            batch.delete(item.ref);
+            batch.delete(doc(db, "public_qa", item.id));
+            await batch.commit();
+            showToast("Soru kalıcı olarak silindi.");
+            await loadAdminAll(false);
+          } catch (err) {
+            console.error(err);
+            delBtn.disabled = false;
+            showToast("Silinemedi.");
+          }
+        });
+
+        adminList.appendChild(card);
+      });
+    }
+
+    const acceptingStatusText = document.getElementById("acceptingStatusText");
+    const toggleAcceptingBtn = document.getElementById("toggleAcceptingBtn");
+    const closedMsgInput = document.getElementById("closedMsgInput");
+    const groupListEl = document.getElementById("groupList");
+
+    function renderAdminSettings() {
+      acceptingStatusText.textContent = siteSettings.acceptingQuestions
+        ? "Şu an durum: Yeni soru alımı AÇIK."
+        : "Şu an durum: Yeni soru alımı KAPALI (eski cevaplar okunabilir).";
+      toggleAcceptingBtn.textContent = siteSettings.acceptingQuestions
+        ? "Soru Alımını Kapat"
+        : "Soru Alımını Aç";
+      closedMsgInput.value = siteSettings.closedMessage;
+
+      if (!activeGroups.length) {
+        groupListEl.innerHTML = `<div class="empty-state">Henüz grup kodu oluşturmadın. Yukarıdan ilk kodunu ekle.</div>`;
+        return;
+      }
+
+      groupListEl.innerHTML = "";
+      activeGroups.forEach((grp) => {
+        const row = document.createElement("div");
+        row.className = "group-row";
+        row.innerHTML = `
+          <div class="group-row-top">
+            <div>
+              <strong>${escapeHtml(grp.label || "Adsız Grup")}</strong>
+              <span class="code-mono" style="margin-left: 6px;">${escapeHtml(grp.code)}</span>
+            </div>
+            <span class="tag ${grp.active ? "tag-ok" : "tag-warn"}">${grp.active ? "Aktif" : "Durduruldu"}</span>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn-secondary renew-open-btn">Kodu Yenile</button>
+            <button type="button" class="btn-secondary toggle-code-btn">${grp.active ? "Durdur" : "Aktif Et"}</button>
+            <button type="button" class="btn-danger delete-code-btn">Sil</button>
+          </div>
+          <div class="renew-box hidden">
+            <input type="text" class="renew-input" placeholder="Yeni kod (örn: yeni26)" maxlength="32" autocapitalize="none" spellcheck="false" />
+            <div class="row-actions">
+              <button type="button" class="btn-primary renew-save-btn" style="flex: 1;">Yeni kodu kaydet</button>
+              <button type="button" class="btn-secondary renew-cancel-btn">Vazgeç</button>
+            </div>
+          </div>
+        `;
+
+        const renewOpenBtn = row.querySelector(".renew-open-btn");
+        const renewBox = row.querySelector(".renew-box");
+        const renewInput = row.querySelector(".renew-input");
+        const renewSaveBtn = row.querySelector(".renew-save-btn");
+        const renewCancelBtn = row.querySelector(".renew-cancel-btn");
+        const toggleBtn = row.querySelector(".toggle-code-btn");
+        const deleteBtn = row.querySelector(".delete-code-btn");
+
+        renewOpenBtn.addEventListener("click", () => {
+          renewBox.classList.toggle("hidden");
+          if (!renewBox.classList.contains("hidden")) renewInput.focus();
+        });
+
+        renewCancelBtn.addEventListener("click", () => {
+          renewInput.value = "";
+          renewBox.classList.add("hidden");
+        });
+
+        renewSaveBtn.addEventListener("click", async () => {
+          const newCode = normalizeCode(renewInput.value);
+          if (!isValidCodeFormat(newCode)) {
+            showToast("Geçersiz kod: en az 3 karakter, sadece a-z, 0-9, - veya _.");
+            return;
+          }
+          if (newCode === grp.code) {
+            showToast("Yeni kod eskisiyle aynı olamaz.");
+            return;
+          }
+          if (activeGroups.some((g) => g.code === newCode)) {
+            showToast("Bu kod başka bir grupta zaten aktif.");
+            return;
+          }
+
+          renewSaveBtn.disabled = true;
+          try {
+            const now = serverTimestamp();
+            const batch = writeBatch(db);
+            batch.delete(doc(db, "access_codes", grp.code));
+            batch.set(doc(db, "access_codes", newCode), { active: true });
+            batch.set(
+              doc(db, "admin_code_meta", grp.code),
+              { label: grp.label, code: grp.code, active: false, archived: true, replacedBy: newCode, updatedAt: now },
+              { merge: true }
+            );
+            batch.set(doc(db, "admin_code_meta", newCode), {
+              label: grp.label,
+              code: newCode,
+              active: true,
+              archived: false,
+              createdAt: now,
+              updatedAt: now
+            });
+            await batch.commit();
+            showToast(`Kod yenilendi: ${newCode}`);
+            await loadAdminAll(false);
+          } catch (err) {
+            console.error(err);
+            renewSaveBtn.disabled = false;
+            showToast("Kod yenilenemedi.");
+          }
+        });
+
+        toggleBtn.addEventListener("click", async () => {
+          toggleBtn.disabled = true;
+          try {
+            const nextState = !grp.active;
+            const batch = writeBatch(db);
+            batch.set(doc(db, "access_codes", grp.code), { active: nextState });
+            batch.set(
+              doc(db, "admin_code_meta", grp.code),
+              { active: nextState, updatedAt: serverTimestamp() },
+              { merge: true }
+            );
+            await batch.commit();
+            showToast(nextState ? "Kod tekrar aktif edildi." : "Kod durduruldu.");
+            await loadAdminAll(false);
+          } catch (err) {
+            console.error(err);
+            toggleBtn.disabled = false;
+            showToast("İşlem başarısız.");
+          }
+        });
+
+        deleteBtn.addEventListener("click", async () => {
+          if (!window.confirm(`"${grp.label}" (${grp.code}) kodu iptal edilip listeden kaldırılacak. Onaylıyor musun?`)) return;
+          deleteBtn.disabled = true;
+          try {
+            const batch = writeBatch(db);
+            batch.delete(doc(db, "access_codes", grp.code));
+            batch.set(
+              doc(db, "admin_code_meta", grp.code),
+              { active: false, archived: true, deleted: true, updatedAt: serverTimestamp() },
+              { merge: true }
+            );
+            await batch.commit();
+            showToast("Kod iptal edildi.");
+            await loadAdminAll(false);
+          } catch (err) {
+            console.error(err);
+            deleteBtn.disabled = false;
+            showToast("İptal edilemedi.");
+          }
+        });
+
+        groupListEl.appendChild(row);
+      });
+    }
+
+    toggleAcceptingBtn.addEventListener("click", async () => {
+      toggleAcceptingBtn.disabled = true;
+      try {
+        const nextVal = !siteSettings.acceptingQuestions;
+        await setDoc(
+          doc(db, "site_config", "settings"),
+          {
+            acceptingQuestions: nextVal,
+            closedMessage: closedMsgInput.value.trim() || CFG.kapaliMesaj,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        showToast(nextVal ? "Soru alımı açıldı." : "Soru alımı kapatıldı.");
+        await loadAdminAll(false);
+      } catch (err) {
+        console.error(err);
+        showToast("Ayar güncellenemedi.");
+      } finally {
+        toggleAcceptingBtn.disabled = false;
+      }
+    });
+
+    document.getElementById("saveClosedMsgBtn").addEventListener("click", async () => {
+      const msg = closedMsgInput.value.trim() || CFG.kapaliMesaj;
+      try {
+        await setDoc(
+          doc(db, "site_config", "settings"),
+          {
+            acceptingQuestions: siteSettings.acceptingQuestions,
+            closedMessage: msg,
+            updatedAt: serverTimestamp()
+          },
+          { merge: true }
+        );
+        showToast("Kapalı mesajı kaydedildi.");
+        await loadAdminAll(false);
+      } catch (err) {
+        console.error(err);
+        showToast("Kaydedilemedi.");
+      }
+    });
+
+    document.getElementById("addGroupBtn").addEventListener("click", async () => {
+      const label = document.getElementById("newGroupLabel").value.trim();
+      const code = normalizeCode(document.getElementById("newGroupCode").value);
+
+      if (label.length < 2) {
+        showToast("Grup adı en az 2 karakter olmalı.");
+        return;
+      }
+      if (!isValidCodeFormat(code)) {
+        showToast("Kod en az 3 karakter ve sadece a-z, 0-9, - veya _ olmalı.");
+        return;
+      }
+      if (activeGroups.some((g) => g.code === code)) {
+        showToast("Bu kod zaten aktif listede var.");
+        return;
+      }
+
+      const btn = document.getElementById("addGroupBtn");
+      btn.disabled = true;
+      try {
+        const now = serverTimestamp();
+        const batch = writeBatch(db);
+        batch.set(doc(db, "access_codes", code), { active: true });
+        batch.set(doc(db, "admin_code_meta", code), {
+          label: label,
+          code: code,
+          active: true,
+          archived: false,
+          createdAt: now,
+          updatedAt: now
+        });
+        await batch.commit();
+        document.getElementById("newGroupLabel").value = "";
+        document.getElementById("newGroupCode").value = "";
+        showToast(`Grup kodu eklendi: ${code}`);
+        await loadAdminAll(false);
+      } catch (err) {
+        console.error(err);
+        showToast("Kod eklenemedi.");
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    function downloadFile(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("exportTxtBtn").addEventListener("click", () => {
+      if (!adminItems.length) {
+        showToast("Dışa aktarılacak soru yok.");
+        return;
+      }
+      const lines = adminItems.map((item, idx) => {
+        const vis = item.status === "answered"
+          ? (item.isPublic ? "Herkese Açık" : "Sadece Sorana Özel")
+          : "Cevap Bekleniyor";
+        return [
+          `#${idx + 1} | ${formatDate(item.createdAt)} | ${vis}`,
+          `Soru: ${item.question}`,
+          `Cevap: ${item.answer || "(Henüz cevaplanmadı)"}`,
+          "----------------------------------------"
+        ].join("\n");
+      });
+      downloadFile(`soru-cevap-arsiv-${new Date().toISOString().slice(0, 10)}.txt`, lines.join("\n\n"), "text/plain;charset=utf-8");
+      showToast(".txt arşivi indirildi.");
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      if (!adminItems.length) {
+        showToast("Dışa aktarılacak veri yok.");
+        return;
+      }
+      const payload = adminItems.map((item) => ({
+        id: item.id,
+        question: item.question,
+        answer: item.answer || "",
+        status: item.status,
+        visibilityPref: item.visibilityPref,
+        isPublic: Boolean(item.isPublic),
+        groupCode: item.groupCode || null,
+        groupLabel: (adminCodeMetaMap[item.groupCode] && adminCodeMetaMap[item.groupCode].label) || null,
+        createdAt: item.createdAt && typeof item.createdAt.toDate === "function" ? item.createdAt.toDate().toISOString() : null,
+        answeredAt: item.answeredAt && typeof item.answeredAt.toDate === "function" ? item.answeredAt.toDate().toISOString() : null
+      }));
+      downloadFile(`soru-cevap-yedek-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(payload, null, 2), "application/json;charset=utf-8");
+      showToast(".json yedeği indirildi.");
+    });
+
+    const bulkConfirmBox = document.getElementById("bulkConfirmBox");
+    const bulkConfirmLabel = document.getElementById("bulkConfirmLabel");
+    const bulkConfirmInput = document.getElementById("bulkConfirmInput");
+    const bulkExecuteBtn = document.getElementById("bulkExecuteBtn");
+
+    function openBulkConfirm(mode) {
+      bulkDeleteMode = mode;
+      bulkConfirmInput.value = "";
+      bulkConfirmLabel.textContent =
+        mode === "pending"
+          ? "Bekleyen tüm sorular kalıcı olarak silinecek. Onaylamak için aşağıya SIL yaz."
+          : "Tüm sorular ve cevaplar hem senin panelinden hem ziyaretçilerden kalıcı olarak silinecek. Onaylamak için SIL yaz.";
+      bulkConfirmBox.classList.remove("hidden");
+      bulkConfirmInput.focus();
+    }
+
+    document.getElementById("bulkModePendingBtn").addEventListener("click", () => openBulkConfirm("pending"));
+    document.getElementById("bulkModeAllBtn").addEventListener("click", () => openBulkConfirm("all"));
+    document.getElementById("bulkCancelBtn").addEventListener("click", () => {
+      bulkDeleteMode = null;
+      bulkConfirmBox.classList.add("hidden");
+    });
+
+    bulkExecuteBtn.addEventListener("click", async () => {
+      const check = bulkConfirmInput.value.trim().toUpperCase().replace(/İ/g, "I");
+      if (check !== "SIL") {
+        showToast("Onaylamak için tam olarak SIL yazmalısın.");
+        return;
+      }
+
+      const targets =
+        bulkDeleteMode === "pending"
+          ? adminItems.filter((i) => i.status !== "answered")
+          : adminItems.slice();
+
+      if (!targets.length && bulkDeleteMode === "pending") {
+        showToast("Silinecek bekleyen soru yok.");
+        bulkConfirmBox.classList.add("hidden");
+        return;
+      }
+
+      bulkExecuteBtn.disabled = true;
+      bulkExecuteBtn.textContent = "Siliniyor...";
+
+      try {
+        for (let i = 0; i < targets.length; i += 200) {
+          const chunk = targets.slice(i, i + 200);
+          const batch = writeBatch(db);
+          chunk.forEach((item) => {
+            batch.delete(item.ref);
+            batch.delete(doc(db, "public_qa", item.id));
+          });
+          await batch.commit();
+        }
+
+        if (bulkDeleteMode === "all") {
+          const pubSnap = await getDocs(collection(db, "public_qa"));
+          for (let i = 0; i < pubSnap.docs.length; i += 400) {
+            const batch = writeBatch(db);
+            pubSnap.docs.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
+            await batch.commit();
+          }
+        }
+
+        bulkConfirmBox.classList.add("hidden");
+        bulkDeleteMode = null;
+        showToast("Seçili kayıtlar kalıcı olarak silindi.");
+        await loadAdminAll(false);
+      } catch (err) {
+        console.error(err);
+        showToast("Toplu silme sırasında hata oluştu.");
+      } finally {
+        bulkExecuteBtn.disabled = false;
+        bulkExecuteBtn.textContent = "Kalıcı olarak sil";
+      }
+    });
+
+    if (auth) {
+      onAuthStateChanged(auth, async (user) => {
+        const firstRun = !authInitialized;
+        authInitialized = true;
+
+        if (user && !user.isAnonymous) {
+          const ok = await loadAdminAll(true);
+          if (ok) {
+            adminLoginError.classList.add("hidden");
+            adminLoginBox.classList.add("hidden");
+            adminPanelBox.classList.remove("hidden");
+            adminActionsTop.classList.remove("hidden");
+          } else {
+            await signOut(auth);
+            adminLoginError.textContent = "Erişim reddedildi: Yönetici hesabı veya Firestore kuralları doğrulanamadı.";
+            adminLoginError.classList.remove("hidden");
+            adminLoginBox.classList.remove("hidden");
+            adminPanelBox.classList.add("hidden");
+            adminActionsTop.classList.add("hidden");
+          }
+        } else {
+          adminLoginBox.classList.remove("hidden");
+          adminPanelBox.classList.add("hidden");
+          adminActionsTop.classList.add("hidden");
+        }
+
+        if (firstRun) {
+          await syncRoute();
+        }
+      });
+    } else {
+      authInitialized = true;
+      syncRoute();
+    }
+  </script>
+</body>
+</html>
