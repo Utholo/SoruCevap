@@ -934,7 +934,7 @@
       background: transparent;
       color: var(--muted);
       border-radius: 11px;
-      padding: 7px 4px 6px;
+      padding: 7px 2px 6px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -970,6 +970,19 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    @media (max-width: 400px) {
+      .bottom-dock {
+        width: calc(100% - 16px);
+        padding: 4px;
+        gap: 2px;
+      }
+
+      .dock-label {
+        font-size: 9.75px;
+        letter-spacing: -0.02em;
+      }
     }
 
     .dock-badge {
@@ -1071,36 +1084,6 @@
     }
 
     /* ---------- YÖNETİCİ PANELİ ---------- */
-    .admin-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin: 2px 0 16px;
-    }
-
-    .back-link-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: transparent;
-      border: none;
-      padding: 6px 4px;
-      color: var(--muted);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .back-link-btn:hover {
-      color: var(--text);
-    }
-
-    .back-link-btn svg {
-      width: 16px;
-      height: 16px;
-    }
-
     .row-actions {
       display: flex;
       gap: 8px;
@@ -1657,7 +1640,7 @@
           </div>
         </section>
 
-        <!-- 2. Bekleyen -->
+        <!-- 2. Bekleyenler -->
         <section id="vPanelPending" class="hidden">
           <div id="pendingList"></div>
           <p class="archive-note">
@@ -1677,7 +1660,7 @@
                 Özel <span class="chip-count hidden" id="ansPrivateCount"></span>
               </button>
               <button type="button" id="ansFilterPublic" class="chip-btn">
-                Açık <span class="chip-count hidden" id="ansPublicCount"></span>
+                Herkese açık <span class="chip-count hidden" id="ansPublicCount"></span>
               </button>
               <button type="button" id="ansFilterFav" class="chip-btn">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
@@ -1694,7 +1677,7 @@
           </p>
         </section>
 
-        <!-- 4. Herkese Açık -->
+        <!-- 4. Genel -->
         <section id="vPanelPublic" class="hidden">
           <div id="publicControls" class="feed-controls hidden">
             <div class="chip-row">
@@ -1733,7 +1716,7 @@
               </svg>
               <span id="vPendingBadge" class="dock-badge hidden">0</span>
             </span>
-            <span class="dock-label">Bekleyen</span>
+            <span class="dock-label">Bekleyenler</span>
           </button>
 
           <button type="button" id="vTabAnswered" class="dock-btn">
@@ -1755,7 +1738,7 @@
               </svg>
               <span id="vPublicBadge" class="dock-badge hidden">0</span>
             </span>
-            <span class="dock-label">Açık</span>
+            <span class="dock-label">Genel</span>
           </button>
         </nav>
       </div>
@@ -1815,52 +1798,50 @@
 
     <!-- YÖNETİCİ GÖRÜNÜMÜ -->
     <section id="adminView" class="hidden">
-      <header class="admin-top">
-        <button type="button" id="backToSiteBtn" class="back-link-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="15 18 9 12 15 6" />
-          </svg>
-          <span>Siteye dön</span>
-        </button>
+      <div id="adminLoadingBox" class="boot-loader hidden">Panel yükleniyor...</div>
 
-        <div id="adminActionsTop" class="icon-actions hidden">
-          <button type="button" id="adminRefreshBtn" class="icon-btn" aria-label="Yenile" title="Yenile">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36" />
-              <polyline points="21 3 21 9 15 9" />
-            </svg>
-          </button>
-          <button type="button" id="adminLogoutBtn" class="icon-btn" aria-label="Çıkış" title="Çıkış">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-              <polyline points="16 17 21 12 16 7" />
-              <line x1="21" y1="12" x2="9" y2="12" />
-            </svg>
-          </button>
+      <div id="adminLoginBox" class="gate-wrap hidden">
+        <div class="gate-card">
+          <h2 class="gate-title">Yönetici Girişi</h2>
+          <p class="subtitle" style="margin: 0 0 16px;">E-posta ve şifrenle giriş yap.</p>
+          <form id="adminLoginForm">
+            <div class="field-group">
+              <label class="field-label" for="adminEmail">E-posta</label>
+              <input id="adminEmail" type="email" autocomplete="email" required />
+            </div>
+            <div class="field-group">
+              <label class="field-label" for="adminPassword">Şifre</label>
+              <input id="adminPassword" type="password" autocomplete="current-password" required />
+            </div>
+            <button type="submit" id="adminLoginBtn" class="btn-brand">Giriş Yap</button>
+            <p id="adminLoginError" class="error-text hidden"></p>
+          </form>
         </div>
-      </header>
-
-      <div id="adminLoadingBox" class="empty-state hidden">Panel yükleniyor...</div>
-
-      <div id="adminLoginBox" class="card hidden">
-        <h2>Yönetici Girişi</h2>
-        <p class="subtitle" style="margin-bottom: 14px;">E-posta ve şifrenle giriş yap.</p>
-        <form id="adminLoginForm">
-          <div class="field-group">
-            <label class="field-label" for="adminEmail">E-posta</label>
-            <input id="adminEmail" type="email" autocomplete="email" required />
-          </div>
-          <div class="field-group">
-            <label class="field-label" for="adminPassword">Şifre</label>
-            <input id="adminPassword" type="password" autocomplete="current-password" required />
-          </div>
-          <button type="submit" id="adminLoginBtn" class="btn-brand">Giriş Yap</button>
-          <p id="adminLoginError" class="error-text hidden"></p>
-        </form>
       </div>
 
       <div id="adminPanelBox" class="hidden">
-        <!-- Yönetici Sekme 1 & 2: Bekleyen / Cevaplanan -->
+        <header class="top-header">
+          <div class="header-text">
+            <h1 id="adminTitle">Bekleyenler</h1>
+          </div>
+          <div class="icon-actions">
+            <button type="button" id="adminRefreshBtn" class="icon-btn" aria-label="Yenile" title="Yenile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 1 1-2.64-6.36" />
+                <polyline points="21 3 21 9 15 9" />
+              </svg>
+            </button>
+            <button type="button" id="adminLogoutBtn" class="icon-btn" aria-label="Çıkış" title="Çıkış">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <!-- Yönetici Sekme 1 & 2: Bekleyenler / Cevaplananlar -->
         <section id="adminPanelQuestions">
           <div class="search-filter-row">
             <div class="search-wrap">
@@ -2034,7 +2015,7 @@
               </svg>
               <span id="adminPendingBadge" class="dock-badge hidden">0</span>
             </span>
-            <span class="dock-label">Bekleyen</span>
+            <span class="dock-label">Bekleyenler</span>
           </button>
 
           <button type="button" id="aTabAnswered" class="dock-btn">
@@ -2043,7 +2024,7 @@
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
             </span>
-            <span class="dock-label">Cevaplanan</span>
+            <span class="dock-label">Cevaplananlar</span>
           </button>
 
           <button type="button" id="aTabGroups" class="dock-btn">
@@ -2134,6 +2115,7 @@
     const visitorHeader = document.getElementById("visitorHeader");
     const siteTitleEl = document.getElementById("siteTitle");
     const siteSubtitleEl = document.getElementById("siteSubtitle");
+    const adminTitleEl = document.getElementById("adminTitle");
     document.getElementById("visitorPrivacyNote").textContent = CFG.altBilgiNotu;
     document.getElementById("closedNoticeText").textContent = CFG.kapaliMesaj;
 
@@ -2409,8 +2391,7 @@
       });
     }
 
-    function formatElapsed(ts) {
-      const ms = tsMillis(ts);
+    function formatElapsedMs(ms) {
       if (!ms) return "Az önce";
       const diffSec = Math.max(0, Math.floor((Date.now() - ms) / 1000));
       if (diffSec < 60) return "Az önce";
@@ -2422,7 +2403,24 @@
       if (days < 30) return `${days} gün önce`;
       const months = Math.floor(days / 30);
       if (months < 12) return `${months} ay önce`;
-      return formatDate(ts);
+      return new Date(ms).toLocaleString("tr-TR", {
+        day: "2-digit",
+        month: "short",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function formatElapsed(ts) {
+      return formatElapsedMs(tsMillis(ts));
+    }
+
+    function refreshElapsedLabels(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll("[data-elapsed-ms]").forEach((el) => {
+        const ms = Number(el.getAttribute("data-elapsed-ms"));
+        if (ms > 0) el.textContent = formatElapsedMs(ms);
+      });
     }
 
     function getGroupMembers(meta) {
@@ -2537,7 +2535,7 @@
         ask: { title: CFG.baslik, sub: CFG.altBaslik },
         pending: { title: "Bekleyenler", sub: "" },
         answered: { title: "Cevaplarım", sub: "" },
-        public: { title: "Herkese Açık", sub: "" }
+        public: { title: "Genel", sub: "" }
       };
       const cfg = headerMap[visitorTab] || headerMap.ask;
       siteTitleEl.textContent = cfg.title;
@@ -2784,7 +2782,7 @@
 
     function switchVisitorTab(tab) {
       if (tab === visitorTab && !visitorSettingsOpen) {
-        if (tab === "pending") renderMyQuestions();
+        if (tab === "pending") refreshElapsedLabels(pendingList);
         else if (tab === "answered") markMyAnswersSeen();
         else if (tab === "public") markPublicAnswersSeen();
         if (window.scrollY > 20) window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2798,8 +2796,8 @@
       vTabAnswered.classList.toggle("active", tab === "answered");
       vTabPublic.classList.toggle("active", tab === "public");
 
-      if (tab === "pending" && myQuestionsCache.length) {
-        renderMyQuestions();
+      if (tab === "pending") {
+        refreshElapsedLabels(pendingList);
       } else if (tab === "answered") {
         markMyAnswersSeen();
       } else if (tab === "public") {
@@ -3106,11 +3104,12 @@
         pendingList.innerHTML = pendingItems
           .map((item) => {
             const prefLabel = item.visibilityPref === "public" ? "Herkese açık" : "Özel";
+            const createdMs = tsMillis(item.createdAt);
             return `<article class="qa-card">` +
               `<div class="qa-top-pending">` +
                 `<div class="qa-meta">` +
                   `<span class="qa-meta-left"><span>${prefLabel}</span></span>` +
-                  `<span title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(formatElapsed(item.createdAt))}</span>` +
+                  `<span data-elapsed-ms="${createdMs}" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(formatElapsedMs(createdMs))}</span>` +
                 `</div>` +
                 `<p class="qa-q-text">${escapeHtml(item.question)}</p>` +
               `</div>` +
@@ -3131,13 +3130,15 @@
 
       if (!filteredAnswered.length) {
         const emptyMsg =
-          visitorAnsweredFilter === "private"
-            ? "Özel cevap yok."
-            : visitorAnsweredFilter === "public"
-              ? "Herkese açık cevap yok."
-              : visitorAnsweredFilter === "favorites"
-                ? "Favorilediğin bir cevap yok."
-                : "Henüz cevap yok.";
+          answeredItems.length === 0
+            ? "Henüz cevap yok."
+            : visitorAnsweredFilter === "private"
+              ? "Özel cevap yok."
+              : visitorAnsweredFilter === "public"
+                ? "Herkese açık cevap yok."
+                : visitorAnsweredFilter === "favorites"
+                  ? "Favorilediğin bir cevap yok."
+                  : "Henüz cevap yok.";
         answeredList.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
       } else {
         answeredList.innerHTML = filteredAnswered
@@ -3182,8 +3183,8 @@
       if (!items.length) {
         publicList.innerHTML = `<div class="empty-state">${
           publicFavOnly && totalCount > 0
-            ? "Favorilediğin herkese açık cevap yok."
-            : "Yayınlanan cevap yok."
+            ? "Favorilediğin bir cevap yok."
+            : "Henüz yayınlanan cevap yok."
         }</div>`;
         return;
       }
@@ -3241,8 +3242,24 @@
       refreshBtn.disabled = true;
       refreshBtn.classList.add("spinning");
       try {
-        const res = await Promise.all([loadVisitorSiteSettings(), loadMyQuestions(), loadPublicQuestions()]);
-        return res.every(Boolean);
+        const [sOk, mOk, pOk] = await Promise.all([
+          loadVisitorSiteSettings(),
+          loadMyQuestions(),
+          loadPublicQuestions()
+        ]);
+        if (mOk && pOk) {
+          const allKnownIds = new Set([
+            ...myQuestionsCache.filter((i) => i.status === "answered" && i.answer).map((i) => i.id),
+            ...publicQuestionsCache.map((i) => i.id)
+          ]);
+          const prevSize = visitorFavIds.size;
+          pruneLocalIdSet(STORAGE_VISITOR_FAVS_KEY, visitorFavIds, allKnownIds);
+          if (visitorFavIds.size !== prevSize) {
+            renderMyQuestions();
+            renderPublicQuestions();
+          }
+        }
+        return sOk && mOk && pOk;
       } finally {
         isRefreshingVisitor = false;
         refreshBtn.disabled = false;
@@ -3259,7 +3276,6 @@
     /* ---------- YÖNETİCİ PANELİ ---------- */
     const adminLoadingBox = document.getElementById("adminLoadingBox");
     const adminLoginBox = document.getElementById("adminLoginBox");
-    const adminActionsTop = document.getElementById("adminActionsTop");
     const adminLoginError = document.getElementById("adminLoginError");
     const adminRefreshBtn = document.getElementById("adminRefreshBtn");
 
@@ -3320,6 +3336,18 @@
     let bulkDeleteMode = null;
     let adminLoadPromise = null;
 
+    function updateAdminHeader() {
+      const titles = {
+        pending: "Bekleyenler",
+        answered: "Cevaplananlar",
+        groups: "Gruplar",
+        settings: "Ayarlar"
+      };
+      adminTitleEl.textContent = titles[adminSection] || "Bekleyenler";
+    }
+
+    updateAdminHeader();
+
     function buildAdminFavsDocPayload(sourceSet = adminFavoriteIds) {
       const validIds = new Set(adminItems.map((i) => i.id));
       const cleanIds = Array.from(sourceSet).filter((id) => validIds.has(id));
@@ -3358,12 +3386,49 @@
       }
     }
 
-    function toggleAdminFavorite(id) {
+    function updateAdminFavCountBadge() {
+      const showingPending = adminSection !== "answered";
+      const favCountInTab = adminItems.filter((item) =>
+        (showingPending ? item.status !== "answered" : item.status === "answered") &&
+        adminFavoriteIds.has(item.id)
+      ).length;
+      setOptionalCount(adminFavCountEl, favCountInTab);
+    }
+
+    function toggleAdminFavorite(id, cardEl) {
       if (!id) return;
       const added = !adminFavoriteIds.has(id);
       if (added) adminFavoriteIds.add(id);
       else adminFavoriteIds.delete(id);
-      renderAdminQuestions();
+
+      if (adminFavOnly) {
+        renderAdminQuestions();
+      } else {
+        updateAdminFavCountBadge();
+        if (cardEl) {
+          const btn = cardEl.querySelector(".a-fav-btn");
+          if (btn) {
+            btn.classList.toggle("is-fav", added);
+            btn.setAttribute("aria-pressed", String(added));
+            const lbl = added ? "Favorilerinden çıkar" : "Favorilerine ekle";
+            btn.setAttribute("aria-label", lbl);
+            btn.setAttribute("title", lbl);
+          }
+          const tagGroup = cardEl.querySelector(".tag-group");
+          if (tagGroup) {
+            const existingTag = tagGroup.querySelector(".tag-fav");
+            if (added && !existingTag) {
+              const span = document.createElement("span");
+              span.className = "tag tag-fav";
+              span.innerHTML = `${STAR_SVG}<span>Favori</span>`;
+              tagGroup.prepend(span);
+            } else if (!added && existingTag) {
+              existingTag.remove();
+            }
+          }
+        }
+      }
+
       showToast(added ? "Favorilerine eklendi." : "Favorilerinden çıkarıldı.");
       flushAdminFavorites();
     }
@@ -3415,12 +3480,13 @@
 
     function switchAdminSection(sec, force = false) {
       if (!force && sec === adminSection) {
-        if (sec === "pending") renderAdminQuestions();
+        if (sec === "pending") refreshElapsedLabels(adminList);
         if (window.scrollY > 20) window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
       adminSection = sec;
+      updateAdminHeader();
       aTabPending.classList.toggle("active", sec === "pending");
       aTabAnswered.classList.toggle("active", sec === "answered");
       aTabGroups.classList.toggle("active", sec === "groups");
@@ -3882,7 +3948,9 @@
         }
       });
 
-      if (pngModalItem) pngDownloadBtn.disabled = false;
+      if (pngModalItem === itemRef && pngModalCanvas) {
+        pngDownloadBtn.disabled = false;
+      }
     });
 
     /* ---------- YÖNETİCİ VERİ YÜKLEME VE FİLTRE ---------- */
@@ -4043,8 +4111,7 @@
         showingPending ? item.status !== "answered" : item.status === "answered"
       );
 
-      const favCountInTab = baseList.filter((item) => adminFavoriteIds.has(item.id)).length;
-      setOptionalCount(adminFavCountEl, favCountInTab);
+      updateAdminFavCountBadge();
 
       const query = adminSearchInput.value.trim().toLocaleLowerCase("tr-TR");
 
@@ -4085,13 +4152,11 @@
 
       if (!filtered.length) {
         adminList.innerHTML = `<div class="empty-state">${
-          adminFavOnly && !query && adminGroupFilterVal === "__ALL__"
-            ? "Bu sekmede favori mesaj yok."
-            : isFiltered
-              ? "Eşleşen kayıt yok."
-              : showingPending
-                ? "Bekleyen soru yok."
-                : "Cevaplanan soru yok."
+          baseList.length === 0
+            ? (showingPending ? "Bekleyen soru yok." : "Cevaplanan soru yok.")
+            : adminFavOnly && !query && adminGroupFilterVal === "__ALL__"
+              ? "Bu sekmede favori mesaj yok."
+              : "Eşleşen kayıt yok."
         }</div>`;
         return;
       }
@@ -4129,9 +4194,10 @@
           ? `<span class="tag tag-fav">${STAR_SVG}<span>Favori</span></span>`
           : "";
 
-        const timeText = isAnswered
-          ? formatDate(item.answeredAt || item.createdAt)
-          : formatElapsed(item.createdAt);
+        const createdMs = tsMillis(item.createdAt);
+        const timeHtml = isAnswered
+          ? `<span class="qa-date" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(formatDate(item.answeredAt || item.createdAt))}</span>`
+          : `<span class="qa-date" data-elapsed-ms="${createdMs}" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(formatElapsedMs(createdMs))}</span>`;
 
         const adminFavBtnHtml =
           `<button type="button" class="fav-icon-btn a-fav-btn ${isFav ? "is-fav" : ""}" ` +
@@ -4181,7 +4247,7 @@
           `<div class="qa-top">` +
             `<div class="qa-meta">` +
               `<span class="tag-group">${favTag}${pinTag}${isAnswered ? statusTag : prefTag}</span>` +
-              `<span class="qa-meta-right"><span class="qa-date" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(timeText)}</span>${adminFavBtnHtml}</span>` +
+              `<span class="qa-meta-right">${timeHtml}${adminFavBtnHtml}</span>` +
             `</div>` +
             `<p class="qa-q-text qa-q-admin">${escapeHtml(item.question)}</p>` +
           `</div>` +
@@ -4208,7 +4274,7 @@
         }
 
         if (favBtn) {
-          favBtn.addEventListener("click", () => toggleAdminFavorite(item.id));
+          favBtn.addEventListener("click", () => toggleAdminFavorite(item.id, card));
         }
 
         if (revealBtn && secretBox) {
@@ -4763,7 +4829,7 @@
         renewBox.addEventListener("submit", async (e) => {
           e.preventDefault();
           const newCode = normalizeCode(renewInput.value);
-          if (!isValidCodeFormat(newCode) || newCode === ADMIN_FAVS_DOC_ID) {
+          if (!isValidCodeFormat(newCode)) {
             showToast("Geçersiz kod: en az 3 karakter (a-z, 0-9, - veya _).");
             return;
           }
@@ -4920,7 +4986,7 @@
         showToast("Grup adı en az 2 karakter olmalı.");
         return;
       }
-      if (!isValidCodeFormat(code) || code === ADMIN_FAVS_DOC_ID) {
+      if (!isValidCodeFormat(code)) {
         showToast("Kod en az 3 karakter ve sadece a-z, 0-9, - veya _ olmalı.");
         return;
       }
@@ -5138,7 +5204,6 @@
         adminLoadingBox.classList.add("hidden");
         adminLoginBox.classList.remove("hidden");
         adminPanelBox.classList.add("hidden");
-        adminActionsTop.classList.add("hidden");
         syncDockLayout();
         return;
       }
@@ -5155,14 +5220,13 @@
         adminLoginError.classList.add("hidden");
         adminLoginBox.classList.add("hidden");
         adminPanelBox.classList.remove("hidden");
-        adminActionsTop.classList.remove("hidden");
+        updateAdminHeader();
       } else {
         await signOut(auth);
         adminLoginError.textContent = "Yönetici hesabı veya veritabanı kuralları doğrulanamadı.";
         adminLoginError.classList.remove("hidden");
         adminLoginBox.classList.remove("hidden");
         adminPanelBox.classList.add("hidden");
-        adminActionsTop.classList.add("hidden");
       }
       syncDockLayout();
     }
@@ -5215,16 +5279,13 @@
     }
 
     window.addEventListener("hashchange", syncRoute);
-    document.getElementById("backToSiteBtn").addEventListener("click", () => {
-      window.location.hash = "";
-    });
 
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState !== "visible") return;
-      if (!publicView.classList.contains("hidden") && visitorTab === "pending" && myQuestionsCache.length) {
-        renderMyQuestions();
-      } else if (!adminView.classList.contains("hidden") && !adminPanelBox.classList.contains("hidden") && adminSection === "pending" && adminItems.length) {
-        renderAdminQuestions();
+      if (!publicView.classList.contains("hidden") && visitorTab === "pending") {
+        refreshElapsedLabels(pendingList);
+      } else if (!adminView.classList.contains("hidden") && !adminPanelBox.classList.contains("hidden") && adminSection === "pending") {
+        refreshElapsedLabels(adminList);
       }
     });
 
@@ -5252,7 +5313,6 @@
           adminLoadingBox.classList.add("hidden");
           adminLoginBox.classList.remove("hidden");
           adminPanelBox.classList.add("hidden");
-          adminActionsTop.classList.add("hidden");
           syncDockLayout();
         } else if (window.location.hash === "#admin") {
           await enterAdminPanelIfAuthorized();
