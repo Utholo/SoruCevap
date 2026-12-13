@@ -6,18 +6,19 @@
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
-  --bg: #f6f5f2;
+  --bg: #f2f1ec;
   --surface: #ffffff;
-  --surface-meta: #efede8;
-  --surface-q: #f7f6f3;
-  --surface-muted: #eceae4;
+  --surface-meta: #eceae3;
+  --surface-q: #faf9f6;
+  --surface-muted: #e8e6de;
   --surface-input: #faf9f7;
   --surface-dock: #ffffff;
-  --surface-pill-bg: #ebe9e3;
+  --surface-pill-bg: #e7e5dd;
   --surface-pill-active: #ffffff;
+  --hover-tint: rgba(28, 25, 23, 0.07);
 
-  --border: #e1dfd9;
-  --border-strong: #cbc8bf;
+  --border: #dddbd4;
+  --border-strong: #c6c3b9;
 
   --text: #1c1917;
   --text-soft: #3a3632;
@@ -60,13 +61,14 @@
   --surface: #1b1917;
   --surface-meta: #262320;
   --surface-q: #201e1b;
-  --surface-muted: #262320;
+  --surface-muted: #2a2723;
   --surface-input: #151412;
   --surface-dock: #1e1c1a;
   --surface-pill-bg: #24211e;
   --surface-pill-active: #332f2a;
+  --hover-tint: rgba(243, 239, 232, 0.09);
 
-  --border: #302c28;
+  --border: #322e2a;
   --border-strong: #49433d;
 
   --text: #f3efe8;
@@ -331,6 +333,12 @@ body.dock-visible .container {
   flex-wrap: wrap;
 }
 
+.tester-banner .btn-secondary.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--ink-text);
+}
+
 /* ==========================================================================
    5. ÜST BAŞLIK ÇUBUĞU & TİPOGRAFİ
    ========================================================================== */
@@ -440,6 +448,8 @@ h3 {
   line-height: 1.5;
   outline: none;
   resize: vertical;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .ask-textarea:focus-visible {
@@ -482,6 +492,14 @@ h3 {
   margin-bottom: 12px;
 }
 
+.notice-box code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--hover-tint);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
 textarea:not(.ask-textarea),
 input[type="text"],
 input[type="search"],
@@ -495,6 +513,8 @@ input[type="password"] {
   padding: 10px 12px;
   font-size: 16px;
   outline: none;
+  -webkit-appearance: none;
+  appearance: none;
   transition: border-color 0.15s ease;
 }
 
@@ -619,6 +639,8 @@ input:focus {
   overflow-x: auto;
   scrollbar-width: none;
   max-width: 100%;
+  padding: 2px;
+  margin: -2px;
 }
 
 .chip-row::-webkit-scrollbar {
@@ -643,6 +665,7 @@ input:focus {
   border-radius: 8px;
   font-size: 12.5px;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
@@ -687,75 +710,51 @@ input:focus {
 }
 
 /* ==========================================================================
-   8. BUTONLAR (KASKAD SIRASI: ANA TÜRLER -> .btn-sm)
+   8. BUTONLAR (EŞİT DİKEY ÖLÇÜ + .w-full ANA CTA + .btn-sm)
    ========================================================================== */
-.btn-primary {
-  background: var(--ink);
-  color: var(--ink-text);
-  border: 1px solid var(--ink);
-  border-radius: 10px;
-  padding: 11px 16px;
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: opacity 0.15s ease;
-}
-
-.btn-primary:hover {
-  opacity: 0.92;
-}
-
-.btn-primary:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.btn-brand {
-  background: var(--brand);
-  color: var(--brand-text);
-  border: 1px solid var(--brand);
-  border-radius: 10px;
-  padding: 11px 16px;
-  font-size: 14.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  transition: opacity 0.15s ease;
-}
-
-.btn-brand:hover {
-  opacity: 0.93;
-}
-
-.btn-brand:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
-.btn-secondary {
-  background: var(--surface);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
+.btn-primary,
+.btn-brand,
+.btn-secondary,
+.btn-danger,
+.btn-danger-solid {
   border-radius: 9px;
-  padding: 8px 12px;
-  font-size: 13px;
+  padding: 9px 14px;
+  font-size: 13.5px;
   font-weight: 600;
+  line-height: 1.25;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn-primary {
+  background: var(--ink);
+  color: var(--ink-text);
+  border: 1px solid var(--ink);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-brand {
+  background: var(--brand);
+  color: var(--brand-text);
+  border: 1px solid var(--brand);
+}
+
+.btn-brand:hover {
+  opacity: 0.93;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border-strong);
 }
 
 .btn-secondary:hover {
@@ -768,11 +767,6 @@ input:focus {
   color: var(--brand);
 }
 
-.btn-secondary:disabled {
-  opacity: 0.42;
-  cursor: not-allowed;
-}
-
 .btn-secondary svg {
   width: 14px;
   height: 14px;
@@ -782,55 +776,40 @@ input:focus {
   background: var(--danger-bg);
   color: var(--danger);
   border: 1px solid var(--danger-border);
-  border-radius: 9px;
-  padding: 8px 12px;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: opacity 0.15s ease;
 }
 
 .btn-danger:hover {
   opacity: 0.9;
 }
 
-.btn-danger:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-}
-
 .btn-danger-solid {
   background: var(--danger-solid);
   color: #ffffff;
   border: 1px solid var(--danger-solid);
-  border-radius: 9px;
-  padding: 10px 14px;
-  font-size: 13.5px;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  transition: opacity 0.15s ease;
 }
 
 .btn-danger-solid:hover {
   opacity: 0.92;
 }
 
+.btn-primary:disabled,
+.btn-brand:disabled,
+.btn-secondary:disabled,
+.btn-danger:disabled,
 .btn-danger-solid:disabled {
-  opacity: 0.45;
+  opacity: 0.44;
   cursor: not-allowed;
 }
 
-/* Küçük boyut tüm buton türlerinin padding/font ayarını temiz biçimde ezer */
+/* Tam satır ana aksiyonlar için daha dolgun dokunma alanı */
+.btn-primary.w-full,
+.btn-brand.w-full {
+  border-radius: 10px;
+  padding: 11px 16px;
+  font-size: 14.5px;
+}
+
+/* Kompakt buton boyutu tüm türleri temiz biçimde ezer */
 .btn-sm {
   padding: 6px 10px;
   font-size: 12.5px;
@@ -864,6 +843,7 @@ input:focus {
   background: var(--surface-meta);
   border-bottom: 1px solid var(--border);
   font-size: 11.5px;
+  line-height: 1.35;
   color: var(--muted);
 }
 
@@ -938,7 +918,7 @@ input:focus {
 }
 
 .fav-icon-btn:hover {
-  background: var(--surface-muted);
+  background: var(--hover-tint);
   color: var(--text);
 }
 
@@ -1510,14 +1490,15 @@ body.keyboard-open .bottom-dock {
 
 .member-add-form input {
   flex: 1;
+  min-width: 0;
   padding: 8px 10px;
   font-size: 16px;
 }
 
 .member-add-form button {
-  width: auto;
+  flex-shrink: 0;
   padding: 8px 14px;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 
 .member-chips {
@@ -1696,7 +1677,7 @@ body.keyboard-open .bottom-dock {
   text-align: center;
 }
 
-body.dock-visible:not(.keyboard-open) .toast {
+body.dock-visible:not(.keyboard-open):not(.modal-open) .toast {
   bottom: calc(84px + env(safe-area-inset-bottom));
 }
 
