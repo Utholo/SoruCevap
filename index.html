@@ -218,6 +218,13 @@
       margin-bottom: 14px;
     }
 
+    .archive-note {
+      margin: 14px 2px 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
     textarea,
     input[type="text"],
     input[type="search"],
@@ -302,6 +309,12 @@
     .hint-text {
       margin: 0 0 12px;
       font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .draft-indicator {
+      margin: 6px 2px 0;
+      font-size: 11.5px;
       color: var(--muted);
     }
 
@@ -697,7 +710,7 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .stat-box {
@@ -856,6 +869,7 @@
         <!-- 2. Bekleyenlerim Sekmesi -->
         <section id="vPanelPending" class="hidden">
           <div id="pendingList"></div>
+          <p class="archive-note">Başka cihazdan görmek için kişisel arşiv linkini Ayarlar'dan kopyalayabilirsin.</p>
         </section>
 
         <!-- 3. Cevaplananlarım Sekmesi -->
@@ -872,6 +886,7 @@
             </button>
           </div>
           <div id="answeredList"></div>
+          <p class="archive-note">Başka cihazdan görmek için kişisel arşiv linkini Ayarlar'dan kopyalayabilirsin.</p>
         </section>
 
         <!-- 4. Herkese Açık Sekmesi -->
@@ -902,12 +917,6 @@
             Farklı bir cihazdan veya tarayıcıdan girdiğinde kendi özel sorularını ve cevaplarını görebilmek için bu linki kopyalayıp kendine kaydet.
           </p>
           <button type="button" id="copyLinkBtn" class="btn-secondary">Kişisel linki kopyala</button>
-        </div>
-
-        <div class="card">
-          <h3>Erişim Kodu</h3>
-          <p class="hint-text">Başka bir grup koduyla giriş yapmak için mevcut oturumu kapatabilirsin.</p>
-          <button type="button" id="changeCodeBtn" class="btn-secondary">Kodu değiştir</button>
         </div>
 
         <div class="card">
@@ -989,33 +998,27 @@
           </div>
 
           <div class="segmented-3">
-            <button type="button" id="aSetTabGeneral" class="seg-btn active">Genel &amp; İstatistik</button>
-            <button type="button" id="aSetTabGroups" class="seg-btn">Grup Kodları</button>
+            <button type="button" id="aSetTabGeneral" class="seg-btn active">Genel &amp; Özet</button>
+            <button type="button" id="aSetTabGroups" class="seg-btn">Gruplar</button>
             <button type="button" id="aSetTabData" class="seg-btn">Veri &amp; Yedek</button>
           </div>
 
-          <!-- Alt Sekme 1: Genel & İstatistik -->
+          <!-- Alt Sekme 1: Genel & Özet -->
           <div id="aSetPanelGeneral">
             <div class="card">
-              <h3>İstatistikler</h3>
-              <div id="statsSummaryGrid" class="stats-grid"></div>
-              <div class="divider"></div>
-              <span class="field-label">Grup Bazlı Dağılım</span>
-              <div id="statsGroupList"></div>
+              <h3>Ziyaretçi Oturumları</h3>
+              <p class="hint-text">Kodu doğrulayıp siteye giren benzersiz tarayıcı oturumları (senin yönetici oturumun hariç).</p>
+              <div id="statsVisitorGrid" class="stats-grid" style="margin-bottom: 0;"></div>
             </div>
 
             <div class="card">
-              <h3>Görünüm ve Görsel Kart Teması</h3>
-              <span class="field-label">Panel ve site teması</span>
-              <div class="segmented" style="margin-bottom: 14px;">
-                <button type="button" id="aThemeLightBtn" class="seg-btn">Açık Tema</button>
-                <button type="button" id="aThemeDarkBtn" class="seg-btn">Koyu Tema</button>
-              </div>
-
-              <span class="field-label">İndirilecek PNG cevap kartı teması</span>
-              <div class="segmented" style="margin-bottom: 0;">
-                <button type="button" id="cardThemeLightBtn" class="seg-btn">Açık Kart</button>
-                <button type="button" id="cardThemeDarkBtn" class="seg-btn">Koyu Kart</button>
+              <h3>Soru Özeti</h3>
+              <div id="statsSummaryGrid" class="stats-grid"></div>
+              <button type="button" id="toggleGroupStatsBtn" class="btn-secondary btn-sm">Grup dağılımını göster</button>
+              <div id="statsGroupWrap" class="hidden">
+                <div class="divider"></div>
+                <span class="field-label">Grup Bazlı Dağılım</span>
+                <div id="statsGroupList"></div>
               </div>
             </div>
 
@@ -1030,9 +1033,24 @@
               </div>
               <button type="button" id="saveClosedMsgBtn" class="btn-secondary">Mesajı kaydet</button>
             </div>
+
+            <div class="card">
+              <h3>Görünüm ve Kart Teması</h3>
+              <span class="field-label">Panel ve site teması</span>
+              <div class="segmented" style="margin-bottom: 14px;">
+                <button type="button" id="aThemeLightBtn" class="seg-btn">Açık Tema</button>
+                <button type="button" id="aThemeDarkBtn" class="seg-btn">Koyu Tema</button>
+              </div>
+
+              <span class="field-label">İndirilecek PNG cevap kartı teması</span>
+              <div class="segmented" style="margin-bottom: 0;">
+                <button type="button" id="cardThemeLightBtn" class="seg-btn">Açık Kart</button>
+                <button type="button" id="cardThemeDarkBtn" class="seg-btn">Koyu Kart</button>
+              </div>
+            </div>
           </div>
 
-          <!-- Alt Sekme 2: Grup Kodları -->
+          <!-- Alt Sekme 2: Gruplar -->
           <div id="aSetPanelGroups" class="hidden">
             <div class="card">
               <h3>Yeni Grup Kodu Ekle</h3>
@@ -1126,6 +1144,7 @@
     const STORAGE_CODE_KEY = "anonim_qa_access_code_v1";
     const STORAGE_THEME_KEY = "anonim_qa_theme_v1";
     const STORAGE_CARD_THEME_KEY = "anonim_qa_card_theme_v1";
+    const STORAGE_DRAFTS_KEY = "anonim_qa_admin_drafts_v1";
 
     document.getElementById("siteTitle").textContent = CFG.baslik;
     document.getElementById("siteSubtitle").textContent = CFG.altBaslik;
@@ -1194,6 +1213,50 @@
     document.getElementById("aThemeDarkBtn").addEventListener("click", () => applyTheme("dark"));
     document.getElementById("cardThemeLightBtn").addEventListener("click", () => applyCardTheme("light"));
     document.getElementById("cardThemeDarkBtn").addEventListener("click", () => applyCardTheme("dark"));
+
+    /* ---------- ADMİN CEVAP TASLAK KORUMASI (YEREL) ---------- */
+    function readDrafts() {
+      try {
+        const raw = localStorage.getItem(STORAGE_DRAFTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (_) {
+        return {};
+      }
+    }
+
+    function writeDrafts(map) {
+      try {
+        localStorage.setItem(STORAGE_DRAFTS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function getDraft(id) {
+      const map = readDrafts();
+      return typeof map[id] === "string" ? map[id] : null;
+    }
+
+    function setDraft(id, text) {
+      const map = readDrafts();
+      if (!text || !text.trim()) {
+        delete map[id];
+      } else {
+        map[id] = text;
+      }
+      writeDrafts(map);
+    }
+
+    function clearDraft(id) {
+      const map = readDrafts();
+      if (id in map) {
+        delete map[id];
+        writeDrafts(map);
+      }
+    }
+
+    function clearAllDrafts() {
+      try { localStorage.removeItem(STORAGE_DRAFTS_KEY); } catch (_) {}
+    }
 
     /* ---------- YARDIMCILAR ---------- */
     const toastEl = document.getElementById("toast");
@@ -1300,6 +1363,7 @@
     let gateUnlocked = false;
     let verifiedGroupCode = "";
     let sessionUid = "";
+    let verifyingAccess = false;
     let authInitialized = false;
 
     function showGateForm() {
@@ -1332,6 +1396,7 @@
     }
 
     async function verifyAndUnlock(rawCode, silent = false) {
+      if (verifyingAccess) return false;
       const code = normalizeCode(rawCode);
       if (!db || !auth) {
         if (!silent) showToast("Önce Firebase ayarları yapılmalı.");
@@ -1344,6 +1409,7 @@
         return false;
       }
 
+      verifyingAccess = true;
       gateSubmitBtn.disabled = true;
       gateCheckingMsg.classList.remove("hidden");
 
@@ -1390,12 +1456,14 @@
           } else {
             gateSubmitBtn.disabled = false;
             gateCheckingMsg.classList.add("hidden");
-            showToast("Bağlantı hatası. Anonymous girişin açık olduğundan emin ol.");
+            showToast("Bağlantı hatası oluştu. İnternetini kontrol edip tekrar dene.");
           }
         } else {
           showGateForm();
         }
         return false;
+      } finally {
+        verifyingAccess = false;
       }
     }
 
@@ -1405,13 +1473,6 @@
     });
 
     document.getElementById("gateRetryBtn").addEventListener("click", () => {
-      gateCodeInput.value = "";
-      showGateForm();
-      gateCodeInput.focus();
-    });
-
-    document.getElementById("changeCodeBtn").addEventListener("click", () => {
-      try { localStorage.removeItem(STORAGE_CODE_KEY); } catch (_) {}
       gateCodeInput.value = "";
       showGateForm();
       gateCodeInput.focus();
@@ -1620,7 +1681,7 @@
 
         questionInput.value = "";
         charCount.textContent = `0 / ${MAX_LEN}`;
-        showToast("Sorun gönderildi. Arşiv linkini Ayarlar'dan kopyalayabilirsin.");
+        showToast("Sorun gönderildi.");
         await loadMyQuestions();
         switchVisitorTab("pending");
         startCooldown(COOLDOWN_SEC);
@@ -1631,10 +1692,15 @@
 
         if (err && err.code === "permission-denied") {
           try {
-            const [sSnap, sessSnap] = await Promise.all([
+            const [codeSnap, sSnap, sessSnap] = await Promise.all([
+              getDoc(doc(db, "access_codes", verifiedGroupCode)),
               getDoc(doc(db, "site_config", "settings")),
               getDoc(doc(db, "sessions", auth.currentUser.uid))
             ]);
+            if (!codeSnap.exists() || codeSnap.data().active !== true) {
+              showGateWrongCode();
+              return;
+            }
             if (sSnap.exists() && sSnap.data().acceptingQuestions === false) {
               await loadVisitorSiteSettings();
               showToast("Şu an yeni soru alımı kapalı.");
@@ -1859,19 +1925,35 @@
     const aSetPanelGroups = document.getElementById("aSetPanelGroups");
     const aSetPanelData = document.getElementById("aSetPanelData");
 
+    const toggleGroupStatsBtn = document.getElementById("toggleGroupStatsBtn");
+    const statsGroupWrap = document.getElementById("statsGroupWrap");
+
     let adminItems = [];
+    let adminSessions = [];
     let adminCodeMetaMap = {};
     let activeGroups = [];
     let siteSettings = { acceptingQuestions: true, closedMessage: CFG.kapaliMesaj };
     let adminTab = "pending";
     let adminSettingsOpen = false;
     let adminSettingsSubTab = "general";
+    let groupStatsVisible = false;
     let openMembersGroupCode = "";
     let focusMembersInputNext = false;
     let bulkDeleteMode = null;
 
+    function setGroupStatsVisible(visible) {
+      groupStatsVisible = Boolean(visible);
+      statsGroupWrap.classList.toggle("hidden", !groupStatsVisible);
+      toggleGroupStatsBtn.textContent = groupStatsVisible
+        ? "Grup dağılımını gizle"
+        : "Grup dağılımını göster";
+    }
+
+    toggleGroupStatsBtn.addEventListener("click", () => setGroupStatsVisible(!groupStatsVisible));
+
     function setAdminSettingsOpen(open) {
       adminSettingsOpen = Boolean(open);
+      if (!adminSettingsOpen) setGroupStatsVisible(false);
       adminWorkArea.classList.toggle("hidden", adminSettingsOpen);
       adminSettingsView.classList.toggle("hidden", !adminSettingsOpen);
       adminSettingsBtn.classList.toggle("active", adminSettingsOpen);
@@ -1940,6 +2022,7 @@
     document.getElementById("adminLogoutBtn").addEventListener("click", async () => {
       setAdminSettingsOpen(false);
       openMembersGroupCode = "";
+      clearAllDrafts();
       if (auth) await signOut(auth);
       gateUnlocked = false;
       verifiedGroupCode = "";
@@ -2156,15 +2239,21 @@
     async function loadAdminAll(isAuthCheck = false) {
       if (!db) return false;
       try {
-        const [qSnap, metaSnap, settingsSnap] = await Promise.all([
+        const [qSnap, metaSnap, settingsSnap, sessSnap] = await Promise.all([
           getDocs(collectionGroup(db, "questions")),
           getDocs(collection(db, "admin_code_meta")),
-          getDoc(doc(db, "site_config", "settings"))
+          getDoc(doc(db, "site_config", "settings")),
+          getDocs(collection(db, "sessions"))
         ]);
 
         adminItems = qSnap.docs
           .map((d) => ({ id: d.id, ref: d.ref, ...d.data() }))
           .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+        const adminUid = auth && auth.currentUser ? auth.currentUser.uid : "";
+        adminSessions = sessSnap.docs
+          .filter((d) => d.id !== adminUid)
+          .map((d) => ({ uid: d.id, ...d.data() }));
 
         adminCodeMetaMap = {};
         const rawActive = [];
@@ -2309,6 +2398,10 @@
           ? `<span class="tag tag-pin">Sabitlendi</span>`
           : "";
 
+        const savedDraft = getDraft(item.id);
+        const hasActiveDraft = savedDraft !== null && savedDraft !== (item.answer || "");
+        const initialReplyText = hasActiveDraft ? savedDraft : (item.answer || "");
+
         const answeredToolsHtml = isAnswered
           ? `<div class="row-actions" style="margin-top: 10px;">
                ${
@@ -2334,7 +2427,8 @@
             <div class="secret-box hidden"></div>
           </div>
 
-          <textarea class="admin-reply-input" placeholder="Cevabını buraya yaz...">${escapeHtml(item.answer || "")}</textarea>
+          <textarea class="admin-reply-input" placeholder="Cevabını buraya yaz...">${escapeHtml(initialReplyText)}</textarea>
+          <p class="draft-indicator ${hasActiveDraft ? "" : "hidden"}">Taslak bu cihazda korundu.</p>
           <div class="segmented" style="margin-top: 10px;">
             <button type="button" class="seg-btn priv-opt ${!currentPub ? "active" : ""}">Sadece sorana özel</button>
             <button type="button" class="seg-btn pub-opt ${currentPub ? "active" : ""}">Herkese açık yayınla</button>
@@ -2375,8 +2469,20 @@
         const pubBtn = card.querySelector(".pub-opt");
         const warnEl = card.querySelector(".admin-warn");
         const replyInput = card.querySelector(".admin-reply-input");
+        const draftIndicator = card.querySelector(".draft-indicator");
         const saveBtn = card.querySelector(".save-btn");
         const delBtn = card.querySelector(".del-btn");
+
+        replyInput.addEventListener("input", () => {
+          const val = replyInput.value;
+          if (val === (item.answer || "") || !val.trim()) {
+            clearDraft(item.id);
+            draftIndicator.classList.add("hidden");
+          } else {
+            setDraft(item.id, val);
+            draftIndicator.classList.remove("hidden");
+          }
+        });
 
         function updateVisUI(val) {
           publishPublic = val;
@@ -2427,6 +2533,7 @@
             }
 
             await batch.commit();
+            clearDraft(item.id);
             showToast(publishPublic ? "Herkese açık yayınlandı." : "Sadece sorana özel kaydedildi.");
             await loadAdminAll(false);
           } catch (err) {
@@ -2445,6 +2552,7 @@
             batch.delete(item.ref);
             batch.delete(doc(db, "public_qa", item.id));
             await batch.commit();
+            clearDraft(item.id);
             showToast("Soru kalıcı olarak silindi.");
             await loadAdminAll(false);
           } catch (err) {
@@ -2499,6 +2607,7 @@
     }
 
     /* ---------- YÖNETİCİ İSTATİSTİK, KİŞİLER VE GRUP YÖNETİMİ ---------- */
+    const statsVisitorGrid = document.getElementById("statsVisitorGrid");
     const statsSummaryGrid = document.getElementById("statsSummaryGrid");
     const statsGroupList = document.getElementById("statsGroupList");
     const acceptingStatusText = document.getElementById("acceptingStatusText");
@@ -2507,6 +2616,40 @@
     const groupListEl = document.getElementById("groupList");
 
     function renderAdminStats() {
+      const nowMs = Date.now();
+      const dayMs = 24 * 60 * 60 * 1000;
+      let last24h = 0;
+      let last7d = 0;
+      let last30d = 0;
+
+      adminSessions.forEach((s) => {
+        const lastActive = Math.max(tsMillis(s.updatedAt), tsMillis(s.lastAskAt));
+        if (!lastActive) return;
+        const diff = nowMs - lastActive;
+        if (diff <= dayMs) last24h += 1;
+        if (diff <= 7 * dayMs) last7d += 1;
+        if (diff <= 30 * dayMs) last30d += 1;
+      });
+
+      statsVisitorGrid.innerHTML = `
+        <div class="stat-box">
+          <div class="stat-num">${last24h}</div>
+          <div class="stat-label">Son 24 Saat</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">${last7d}</div>
+          <div class="stat-label">Son 7 Gün</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">${last30d}</div>
+          <div class="stat-label">Son 1 Ay</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">${adminSessions.length}</div>
+          <div class="stat-label">Tüm Zamanlar</div>
+        </div>
+      `;
+
       const total = adminItems.length;
       const pending = adminItems.filter((i) => i.status !== "answered").length;
       const publicAns = adminItems.filter((i) => i.status === "answered" && i.isPublic).length;
@@ -2871,8 +3014,8 @@
             showToast("Yeni kod eskisiyle aynı olamaz.");
             return;
           }
-          if (activeGroups.some((g) => g.code === newCode)) {
-            showToast("Bu kod başka bir grupta zaten aktif.");
+          if (adminCodeMetaMap[newCode]) {
+            showToast("Bu kod daha önce kullanılmış veya aktif. Farklı bir kod seç.");
             return;
           }
 
@@ -3017,8 +3160,8 @@
         showToast("Kod en az 3 karakter ve sadece a-z, 0-9, - veya _ olmalı.");
         return;
       }
-      if (activeGroups.some((g) => g.code === code)) {
-        showToast("Bu kod zaten aktif listede var.");
+      if (adminCodeMetaMap[code]) {
+        showToast("Bu kod daha önce kullanılmış veya aktif. Farklı bir kod seç.");
         return;
       }
 
@@ -3176,6 +3319,7 @@
           chunk.forEach((item) => {
             batch.delete(item.ref);
             batch.delete(doc(db, "public_qa", item.id));
+            clearDraft(item.id);
           });
           await batch.commit();
         }
@@ -3187,6 +3331,7 @@
             pubSnap.docs.slice(i, i + 400).forEach((d) => batch.delete(d.ref));
             await batch.commit();
           }
+          clearAllDrafts();
         }
 
         bulkConfirmBox.classList.add("hidden");
@@ -3208,7 +3353,7 @@
         const firstRun = !authInitialized;
         authInitialized = true;
 
-        if (!user || user.uid !== sessionUid) {
+        if (!verifyingAccess && (!user || user.uid !== sessionUid)) {
           gateUnlocked = false;
           verifiedGroupCode = "";
           sessionUid = "";
@@ -3237,7 +3382,7 @@
           adminActionsTop.classList.add("hidden");
         }
 
-        if (firstRun) {
+        if (firstRun && !verifyingAccess) {
           await syncRoute();
         }
       });
