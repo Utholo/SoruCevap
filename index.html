@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
-  <meta id="themeColorMeta" name="theme-color" content="#f4f1ea" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a84a2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='600' fill='%23fcfbf8'%3E%3F%3C/text%3E%3C/svg%3E" />
+  <meta id="themeColorMeta" name="theme-color" content="#f6f5f2" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23a84a2e'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='600' fill='%23ffffff'%3E%3F%3C/text%3E%3C/svg%3E" />
   <title>Giriş</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
         if (savedTheme === "dark" || savedTheme === "light") {
           document.documentElement.setAttribute("data-theme", savedTheme);
           var meta = document.getElementById("themeColorMeta");
-          if (meta) meta.setAttribute("content", savedTheme === "dark" ? "#121110" : "#f4f1ea");
+          if (meta) meta.setAttribute("content", savedTheme === "dark" ? "#121110" : "#f6f5f2");
         }
       } catch (_) {}
     })();
@@ -49,29 +49,34 @@
       --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
 
-      --bg: #f4f1ea;
-      --surface: #fcfbf8;
-      --surface-q: #ede8de;
-      --surface-muted: #e8e3d8;
-      --surface-input: #f8f6f1;
-      --surface-dock: #fcfbf8;
-      --surface-pill-bg: #e7e2d7;
-      --surface-pill-active: #fcfbf8;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-q: #f1f0ec;
+      --surface-muted: #eceae4;
+      --surface-input: #faf9f7;
+      --surface-dock: #ffffff;
+      --surface-pill-bg: #ebe9e3;
+      --surface-pill-active: #ffffff;
 
-      --border: #ddd7ca;
-      --border-strong: #c4bcae;
+      --border: #e2e0da;
+      --border-strong: #ccc9c0;
 
       --text: #1c1917;
-      --text-soft: #3a342e;
-      --muted: #6b6359;
-      --placeholder: #8c8478;
+      --text-soft: #3a3632;
+      --muted: #69645d;
+      --placeholder: #8c877f;
 
       --ink: #1c1917;
-      --ink-text: #fcfbf8;
+      --ink-text: #ffffff;
       --brand: #a84a2e;
-      --brand-text: #fcfbf8;
-      --brand-soft: #f5e6e0;
-      --brand-border: #e3bfb2;
+      --brand-text: #ffffff;
+      --brand-soft: #f9ece8;
+      --brand-border: #e6c2b7;
+
+      --fav-icon: #b4690e;
+      --fav-text: #8a4f08;
+      --fav-bg: #fdf5e6;
+      --fav-border: #edd3a1;
 
       --danger: #9f1d1d;
       --danger-bg: #faeaea;
@@ -79,12 +84,12 @@
       --danger-solid: #b22222;
 
       --warn-text: #7c4a0d;
-      --warn-bg: #f8efe0;
-      --warn-border: #e4cca5;
+      --warn-bg: #f9f1e2;
+      --warn-border: #e5cea6;
 
       --ok-text: #22543d;
-      --ok-bg: #e7f2ec;
-      --ok-border: #bad6c7;
+      --ok-bg: #eaf4ee;
+      --ok-border: #bcd8c8;
 
       --radius-lg: 14px;
       --radius-md: 11px;
@@ -116,6 +121,11 @@
       --brand-text: #161311;
       --brand-soft: #2e1f19;
       --brand-border: #5c3a2d;
+
+      --fav-icon: #e8b34a;
+      --fav-text: #f0c975;
+      --fav-bg: #2c2414;
+      --fav-border: #594722;
 
       --danger: #f5a3a3;
       --danger-bg: #301a1a;
@@ -278,7 +288,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin: 2px 0 18px;
+      margin: 2px 0 16px;
     }
 
     .header-text {
@@ -286,9 +296,9 @@
     }
 
     h1 {
-      margin: 0 0 2px;
+      margin: 0;
       font-family: var(--font-serif);
-      font-size: 28px;
+      font-size: 27px;
       font-weight: 600;
       letter-spacing: -0.02em;
       line-height: 1.15;
@@ -310,7 +320,7 @@
     }
 
     .subtitle {
-      margin: 0;
+      margin: 3px 0 0;
       font-size: 13.5px;
       color: var(--muted);
     }
@@ -339,12 +349,6 @@
     .icon-btn:hover {
       background: var(--surface-muted);
       color: var(--text);
-    }
-
-    .icon-btn.active {
-      background: var(--brand-soft);
-      border-color: var(--brand-border);
-      color: var(--brand);
     }
 
     .icon-btn:disabled {
@@ -512,7 +516,7 @@
       flex-shrink: 0;
     }
 
-    /* ---------- KONTROL ŞERİDİ (FİLTRE + SIRALA + SABİT) ---------- */
+    /* ---------- KONTROL ŞERİDİ (FİLTRE + SIRALA + SABİT + FAVORİ) ---------- */
     .feed-controls {
       display: flex;
       align-items: center;
@@ -573,6 +577,16 @@
       background: var(--brand-soft);
       border-color: var(--brand-border);
       color: var(--brand);
+    }
+
+    .chip-btn.fav-active {
+      background: var(--fav-bg);
+      border-color: var(--fav-border);
+      color: var(--fav-text);
+    }
+
+    .chip-btn.fav-active svg {
+      fill: currentColor;
     }
 
     .chip-btn svg {
@@ -770,6 +784,50 @@
       font-weight: 600;
     }
 
+    .qa-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .fav-icon-btn {
+      width: 26px;
+      height: 26px;
+      margin: -4px -5px -4px 0;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      border-radius: 6px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.15s ease, background-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .fav-icon-btn:hover {
+      background: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .fav-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .fav-icon-btn.is-fav {
+      color: var(--fav-icon);
+    }
+
+    .fav-icon-btn.is-fav svg {
+      fill: currentColor;
+    }
+
+    .fav-icon-btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
     .pin-label {
       display: inline-flex;
       align-items: center;
@@ -943,7 +1001,11 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 14px;
+      margin: 2px 0 16px;
+    }
+
+    .section-head h2 {
+      margin: 0;
     }
 
     .card-title-row {
@@ -1118,10 +1180,19 @@
       margin-bottom: 12px;
     }
 
-    .filter-tray-head {
+    .filter-tray-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-tray-label {
+      display: block;
       margin-bottom: 8px;
       font-size: 12px;
       font-weight: 600;
@@ -1174,6 +1245,9 @@
     }
 
     .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       font-size: 11.5px;
       font-weight: 600;
       padding: 2px 8px;
@@ -1181,6 +1255,11 @@
       border: 1px solid var(--border);
       background: var(--surface-muted);
       color: var(--text);
+    }
+
+    .tag svg {
+      width: 11px;
+      height: 11px;
     }
 
     .tag-ok {
@@ -1199,6 +1278,16 @@
       background: var(--brand-soft);
       border-color: var(--brand-border);
       color: var(--brand);
+    }
+
+    .tag-fav {
+      background: var(--fav-bg);
+      border-color: var(--fav-border);
+      color: var(--fav-text);
+    }
+
+    .tag-fav svg {
+      fill: currentColor;
     }
 
     .qa-date {
@@ -1509,7 +1598,7 @@
 
     <!-- ZİYARETÇİ GÖRÜNÜMÜ -->
     <main id="publicView" class="hidden">
-      <header class="top-header">
+      <header id="visitorHeader" class="top-header">
         <div class="header-text">
           <h1 id="siteTitle">Bana Sor</h1>
           <p id="siteSubtitle" class="subtitle"></p>
@@ -1590,6 +1679,11 @@
               <button type="button" id="ansFilterPublic" class="chip-btn">
                 Açık <span class="chip-count hidden" id="ansPublicCount"></span>
               </button>
+              <button type="button" id="ansFilterFav" class="chip-btn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Favoriler</span>
+                <span class="chip-count hidden" id="ansFavCount"></span>
+              </button>
             </div>
             <button type="button" id="mySortBtn" class="chip-btn">En yeni ↓</button>
           </div>
@@ -1603,10 +1697,17 @@
         <!-- 4. Herkese Açık -->
         <section id="vPanelPublic" class="hidden">
           <div id="publicControls" class="feed-controls hidden">
-            <button type="button" id="publicPinToggleBtn" class="chip-btn soft-active" aria-pressed="true">
-              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l5 5-2 2-1.5-1.5-4 4V16l-2 2-3.5-3.5L3 19.5V21h1.5l5-5L13 19.5l2-2h-3.5l4-4L14 12l2-2 1.5 1.5L19 10l-3-3z"/></svg>
-              <span id="publicPinToggleText">Sabitler: Açık</span>
-            </button>
+            <div class="chip-row">
+              <button type="button" id="publicPinToggleBtn" class="chip-btn soft-active" aria-pressed="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span id="publicPinToggleText">Sabitler: Açık</span>
+              </button>
+              <button type="button" id="publicFavToggleBtn" class="chip-btn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Favoriler</span>
+                <span class="chip-count hidden" id="publicFavCount"></span>
+              </button>
+            </div>
             <button type="button" id="publicSortBtn" class="chip-btn">En yeni ↓</button>
           </div>
           <div id="publicList"></div>
@@ -1793,10 +1894,15 @@
           </div>
 
           <div id="adminFilterTray" class="filter-tray hidden">
-            <div class="filter-tray-head">
-              <span>Gruba göre filtrele</span>
+            <div class="filter-tray-top">
+              <button type="button" id="adminFavFilterBtn" class="chip-btn" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span>Sadece favoriler</span>
+                <span class="chip-count hidden" id="adminFavCount"></span>
+              </button>
               <button type="button" id="adminSortBtn" class="chip-btn">En yeni ↓</button>
             </div>
+            <span class="filter-tray-label">Gruba göre filtrele</span>
             <div id="adminGroupChips" class="chip-wrap"></div>
           </div>
 
@@ -1936,7 +2042,6 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
               </svg>
-              <span id="adminAnsweredBadge" class="dock-badge hidden">0</span>
             </span>
             <span class="dock-label">Cevaplanan</span>
           </button>
@@ -2012,14 +2117,23 @@
     const FB_CFG = window.FIREBASE_AYARLARI;
     const MAX_LEN = Math.min(Math.max(Number(CFG.karakterSiniri) || 500, 20), 500);
     const COOLDOWN_SEC = Math.max(Number(CFG.beklemeSuresiSn) || 20, 5);
+
     const STORAGE_TOKEN_KEY = "anonim_qa_asker_token_v1";
     const STORAGE_CODE_KEY = "anonim_qa_access_code_v1";
     const STORAGE_THEME_KEY = "anonim_qa_theme_v1";
     const STORAGE_CARD_THEME_KEY = "anonim_qa_card_theme_v1";
     const STORAGE_DRAFTS_KEY = "anonim_qa_admin_drafts_v1";
+    const STORAGE_VISITOR_FAVS_KEY = "anonim_qa_visitor_favs_v1";
+    const STORAGE_SEEN_MY_ANS_KEY = "anonim_qa_seen_my_ans_v1";
+    const STORAGE_SEEN_PUB_KEY = "anonim_qa_seen_pub_v1";
+    const ADMIN_FAVS_DOC_ID = "__admin_favorites__";
 
-    document.getElementById("siteTitle").textContent = CFG.baslik;
-    document.getElementById("siteSubtitle").textContent = CFG.altBaslik;
+    const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
+    const STAR_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+
+    const visitorHeader = document.getElementById("visitorHeader");
+    const siteTitleEl = document.getElementById("siteTitle");
+    const siteSubtitleEl = document.getElementById("siteSubtitle");
     document.getElementById("visitorPrivacyNote").textContent = CFG.altBilgiNotu;
     document.getElementById("closedNoticeText").textContent = CFG.kapaliMesaj;
 
@@ -2110,7 +2224,7 @@
       document.documentElement.setAttribute("data-theme", currentTheme);
       const themeMeta = document.getElementById("themeColorMeta");
       if (themeMeta) {
-        themeMeta.setAttribute("content", currentTheme === "dark" ? "#121110" : "#f4f1ea");
+        themeMeta.setAttribute("content", currentTheme === "dark" ? "#121110" : "#f6f5f2");
       }
       try { localStorage.setItem(STORAGE_THEME_KEY, currentTheme); } catch (_) {}
       document.getElementById("vThemeLightBtn").classList.toggle("active", currentTheme === "light");
@@ -2152,6 +2266,50 @@
       const curr = archiveInfoToggleBtn.getAttribute("aria-expanded") === "true";
       setArchiveInfoOpen(!curr);
     });
+
+    /* ---------- YEREL KÜME YARDIMCILARI (FAVORİLER & GÖRÜLDÜ TAKİBİ) ---------- */
+    function readLocalIdSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        const arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) return new Set();
+        return new Set(arr.filter((x) => typeof x === "string" && x.length > 0));
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function writeLocalIdSet(key, set) {
+      try {
+        localStorage.setItem(key, JSON.stringify(Array.from(set)));
+      } catch (_) {}
+    }
+
+    function pruneLocalIdSet(key, set, validIds) {
+      let changed = false;
+      Array.from(set).forEach((id) => {
+        if (!validIds.has(id)) {
+          set.delete(id);
+          changed = true;
+        }
+      });
+      if (changed) writeLocalIdSet(key, set);
+    }
+
+    const visitorFavIds = readLocalIdSet(STORAGE_VISITOR_FAVS_KEY);
+    const seenMyAnswerIds = readLocalIdSet(STORAGE_SEEN_MY_ANS_KEY);
+    const seenPublicIds = readLocalIdSet(STORAGE_SEEN_PUB_KEY);
+
+    function toggleVisitorFavorite(id) {
+      if (!id) return;
+      const added = !visitorFavIds.has(id);
+      if (added) visitorFavIds.add(id);
+      else visitorFavIds.delete(id);
+      writeLocalIdSet(STORAGE_VISITOR_FAVS_KEY, visitorFavIds);
+      renderMyQuestions();
+      renderPublicQuestions();
+      showToast(added ? "Favorilere eklendi." : "Favorilerden çıkarıldı.");
+    }
 
     /* ---------- ADMİN CEVAP TASLAK KORUMASI (YEREL) ---------- */
     function readDrafts() {
@@ -2234,7 +2392,7 @@
     }
 
     function isValidCodeFormat(code) {
-      return /^[a-z0-9_-]{3,32}$/.test(code);
+      return /^[a-z0-9_-]{3,32}$/.test(code) && !code.startsWith("__");
     }
 
     function tsMillis(ts) {
@@ -2350,8 +2508,6 @@
       return `${base}?k=${encodeURIComponent(askerToken)}`;
     }
 
-    const PIN_SVG = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3l5 5-2 2-1.5-1.5-4 4V16l-2 2-3.5-3.5L3 19.5V21h1.5l5-5L13 19.5l2-2h-3.5l4-4L14 12l2-2 1.5 1.5L19 10l-3-3z"/></svg>`;
-
     /* ---------- GİRİŞ KAPISI VE ROTA ---------- */
     const bootLoader = document.getElementById("bootLoader");
     const gateView = document.getElementById("gateView");
@@ -2373,6 +2529,23 @@
     let authInitialized = false;
     let cooldownInterval = null;
     let visitorSettingsOpen = false;
+    let visitorTab = "ask";
+
+    function updateVisitorHeader() {
+      visitorHeader.classList.toggle("hidden", visitorSettingsOpen);
+      const headerMap = {
+        ask: { title: CFG.baslik, sub: CFG.altBaslik },
+        pending: { title: "Bekleyenler", sub: "" },
+        answered: { title: "Cevaplarım", sub: "" },
+        public: { title: "Herkese Açık", sub: "" }
+      };
+      const cfg = headerMap[visitorTab] || headerMap.ask;
+      siteTitleEl.textContent = cfg.title;
+      siteSubtitleEl.textContent = cfg.sub;
+      siteSubtitleEl.classList.toggle("hidden", !cfg.sub);
+    }
+
+    updateVisitorHeader();
 
     function syncDockLayout() {
       const visitorDock = !publicView.classList.contains("hidden") && !visitorSettingsOpen;
@@ -2480,6 +2653,7 @@
         adminView.classList.add("hidden");
         publicView.classList.remove("hidden");
         document.title = CFG.baslik;
+        updateVisitorHeader();
         syncDockLayout();
 
         await loadVisitorAll();
@@ -2514,7 +2688,7 @@
       gateCodeInput.focus();
     });
 
-    /* ---------- ZİYARETÇİ SEKMELERİ, SIRALAMA VE AYARLAR ---------- */
+    /* ---------- ZİYARETÇİ SEKMELERİ, FİLTRE, SIRALAMA VE AYARLAR ---------- */
     const visitorMainArea = document.getElementById("visitorMainArea");
     const visitorSettingsView = document.getElementById("visitorSettingsView");
     const visitorSettingsBtn = document.getElementById("visitorSettingsBtn");
@@ -2537,33 +2711,64 @@
     const ansFilterAll = document.getElementById("ansFilterAll");
     const ansFilterPrivate = document.getElementById("ansFilterPrivate");
     const ansFilterPublic = document.getElementById("ansFilterPublic");
+    const ansFilterFav = document.getElementById("ansFilterFav");
     const mySortBtn = document.getElementById("mySortBtn");
 
     const publicControls = document.getElementById("publicControls");
     const publicPinToggleBtn = document.getElementById("publicPinToggleBtn");
     const publicPinToggleText = document.getElementById("publicPinToggleText");
+    const publicFavToggleBtn = document.getElementById("publicFavToggleBtn");
+    const publicFavCountEl = document.getElementById("publicFavCount");
     const publicSortBtn = document.getElementById("publicSortBtn");
 
     const pendingList = document.getElementById("pendingList");
     const answeredList = document.getElementById("answeredList");
     const publicList = document.getElementById("publicList");
 
-    let visitorTab = "ask";
     let visitorAnsweredFilter = "all";
     let mySortDir = "desc";
     let publicSortDir = "desc";
     let publicPinOnTop = true;
+    let publicFavOnly = false;
     let myQuestionsCache = [];
     let publicQuestionsCache = [];
     let isRefreshingVisitor = false;
+
+    function isVisitorTabActive(tab) {
+      return !publicView.classList.contains("hidden") && !visitorSettingsOpen && visitorTab === tab;
+    }
+
+    function markMyAnswersSeen() {
+      const answered = myQuestionsCache.filter((i) => i.status === "answered" && i.answer);
+      let changed = false;
+      answered.forEach((i) => {
+        if (!seenMyAnswerIds.has(i.id)) {
+          seenMyAnswerIds.add(i.id);
+          changed = true;
+        }
+      });
+      if (changed) writeLocalIdSet(STORAGE_SEEN_MY_ANS_KEY, seenMyAnswerIds);
+      setDockBadge(vAnsweredBadge, 0);
+    }
+
+    function markPublicAnswersSeen() {
+      let changed = false;
+      publicQuestionsCache.forEach((i) => {
+        if (!seenPublicIds.has(i.id)) {
+          seenPublicIds.add(i.id);
+          changed = true;
+        }
+      });
+      if (changed) writeLocalIdSet(STORAGE_SEEN_PUB_KEY, seenPublicIds);
+      setDockBadge(vPublicBadge, 0);
+    }
 
     function setVisitorSettingsOpen(open) {
       visitorSettingsOpen = Boolean(open);
       visitorMainArea.classList.toggle("hidden", visitorSettingsOpen);
       visitorSettingsView.classList.toggle("hidden", !visitorSettingsOpen);
-      visitorSettingsBtn.classList.toggle("active", visitorSettingsOpen);
-      refreshBtn.classList.toggle("hidden", visitorSettingsOpen);
       setArchiveInfoOpen(false);
+      updateVisitorHeader();
       syncDockLayout();
       if (visitorSettingsOpen) {
         replayAnim(visitorSettingsView);
@@ -2580,6 +2785,8 @@
     function switchVisitorTab(tab) {
       if (tab === visitorTab && !visitorSettingsOpen) {
         if (tab === "pending") renderMyQuestions();
+        else if (tab === "answered") markMyAnswersSeen();
+        else if (tab === "public") markPublicAnswersSeen();
         if (window.scrollY > 20) window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
@@ -2593,6 +2800,10 @@
 
       if (tab === "pending" && myQuestionsCache.length) {
         renderMyQuestions();
+      } else if (tab === "answered") {
+        markMyAnswersSeen();
+      } else if (tab === "public") {
+        markPublicAnswersSeen();
       }
 
       const panels = {
@@ -2624,12 +2835,14 @@
       ansFilterAll.classList.toggle("active", filter === "all");
       ansFilterPrivate.classList.toggle("active", filter === "private");
       ansFilterPublic.classList.toggle("active", filter === "public");
+      ansFilterFav.classList.toggle("fav-active", filter === "favorites");
       renderMyQuestions();
     }
 
     ansFilterAll.addEventListener("click", () => setVisitorAnsweredFilter("all"));
     ansFilterPrivate.addEventListener("click", () => setVisitorAnsweredFilter("private"));
     ansFilterPublic.addEventListener("click", () => setVisitorAnsweredFilter("public"));
+    ansFilterFav.addEventListener("click", () => setVisitorAnsweredFilter("favorites"));
 
     mySortBtn.addEventListener("click", () => {
       mySortDir = mySortDir === "desc" ? "asc" : "desc";
@@ -2650,6 +2863,23 @@
       publicPinToggleText.textContent = publicPinOnTop ? "Sabitler: Açık" : "Sabitler: Kapalı";
       renderPublicQuestions();
     });
+
+    publicFavToggleBtn.addEventListener("click", () => {
+      publicFavOnly = !publicFavOnly;
+      publicFavToggleBtn.classList.toggle("fav-active", publicFavOnly);
+      publicFavToggleBtn.setAttribute("aria-pressed", String(publicFavOnly));
+      renderPublicQuestions();
+    });
+
+    function handleVisitorFavClick(e) {
+      const btn = e.target.closest(".v-fav-btn");
+      if (!btn) return;
+      const id = btn.getAttribute("data-id");
+      if (id) toggleVisitorFavorite(id);
+    }
+
+    answeredList.addEventListener("click", handleVisitorFavClick);
+    publicList.addEventListener("click", handleVisitorFavClick);
 
     /* ---------- ZİYARETÇİ SORU GÖNDERİMİ ---------- */
     const visPrivateBtn = document.getElementById("visPrivateBtn");
@@ -2814,6 +3044,7 @@
 
     function renderAnsweredQaCard(item, showVisibilityLabel, highlightPin) {
       const isPinned = Boolean(item.isPublic && item.pinned);
+      const isFav = visitorFavIds.has(item.id);
       const pinHtml = isPinned && highlightPin
         ? `<span class="pin-label">${PIN_SVG}<span>Sabit</span></span>`
         : "";
@@ -2824,11 +3055,17 @@
         ? `<span class="qa-meta-left">${pinHtml}${visHtml}</span>`
         : `<span></span>`;
 
+      const favBtnHtml =
+        `<button type="button" class="fav-icon-btn v-fav-btn ${isFav ? "is-fav" : ""}" ` +
+          `data-id="${escapeHtml(item.id)}" aria-pressed="${isFav}" ` +
+          `aria-label="${isFav ? "Favorilerden çıkar" : "Favorilere ekle"}" ` +
+          `title="${isFav ? "Favorilerden çıkar" : "Favorilere ekle"}">${STAR_SVG}</button>`;
+
       return `<article class="qa-card ${isPinned && highlightPin ? "is-pinned" : ""}">` +
         `<div class="qa-top">` +
           `<div class="qa-meta">` +
             leftHtml +
-            `<span>${escapeHtml(formatDate(item.answeredAt || item.createdAt))}</span>` +
+            `<span class="qa-meta-right"><span>${escapeHtml(formatDate(item.answeredAt || item.createdAt))}</span>${favBtnHtml}</span>` +
           `</div>` +
           `<p class="qa-q-text">${escapeHtml(item.question)}</p>` +
         `</div>` +
@@ -2846,14 +3083,22 @@
       const answeredItems = myQuestionsCache.filter((i) => i.status === "answered" && i.answer);
       const privateAnswered = answeredItems.filter((i) => !i.isPublic);
       const publicAnswered = answeredItems.filter((i) => Boolean(i.isPublic));
+      const favAnswered = answeredItems.filter((i) => visitorFavIds.has(i.id));
 
       setDockBadge(vPendingBadge, pendingItems.length);
-      setDockBadge(vAnsweredBadge, answeredItems.length);
+
+      if (isVisitorTabActive("answered")) {
+        markMyAnswersSeen();
+      } else {
+        const unseenMyCount = answeredItems.filter((i) => !seenMyAnswerIds.has(i.id)).length;
+        setDockBadge(vAnsweredBadge, unseenMyCount);
+      }
 
       myAnsweredControls.classList.toggle("hidden", answeredItems.length === 0);
       setOptionalCount(document.getElementById("ansAllCount"), answeredItems.length);
       setOptionalCount(document.getElementById("ansPrivateCount"), privateAnswered.length);
       setOptionalCount(document.getElementById("ansPublicCount"), publicAnswered.length);
+      setOptionalCount(document.getElementById("ansFavCount"), favAnswered.length);
 
       if (!pendingItems.length) {
         pendingList.innerHTML = `<div class="empty-state">Bekleyen soru yok.</div>`;
@@ -2877,6 +3122,7 @@
       let filteredAnswered = answeredItems.slice();
       if (visitorAnsweredFilter === "private") filteredAnswered = privateAnswered.slice();
       else if (visitorAnsweredFilter === "public") filteredAnswered = publicAnswered.slice();
+      else if (visitorAnsweredFilter === "favorites") filteredAnswered = favAnswered.slice();
 
       filteredAnswered.sort((a, b) => {
         const diff = tsMillis(b.answeredAt || b.createdAt) - tsMillis(a.answeredAt || a.createdAt);
@@ -2889,7 +3135,9 @@
             ? "Özel cevap yok."
             : visitorAnsweredFilter === "public"
               ? "Herkese açık cevap yok."
-              : "Henüz cevap yok.";
+              : visitorAnsweredFilter === "favorites"
+                ? "Favorilediğin bir cevap yok."
+                : "Henüz cevap yok.";
         answeredList.innerHTML = `<div class="empty-state">${emptyMsg}</div>`;
       } else {
         answeredList.innerHTML = filteredAnswered
@@ -2899,7 +3147,25 @@
     }
 
     function renderPublicQuestions() {
-      const items = publicQuestionsCache.slice().sort((a, b) => {
+      const totalCount = publicQuestionsCache.length;
+      const favCount = publicQuestionsCache.filter((i) => visitorFavIds.has(i.id)).length;
+
+      if (isVisitorTabActive("public")) {
+        markPublicAnswersSeen();
+      } else {
+        const unseenPubCount = publicQuestionsCache.filter((i) => !seenPublicIds.has(i.id)).length;
+        setDockBadge(vPublicBadge, unseenPubCount);
+      }
+
+      setOptionalCount(publicFavCountEl, favCount);
+      publicControls.classList.toggle("hidden", totalCount === 0);
+
+      let items = publicQuestionsCache.slice();
+      if (publicFavOnly) {
+        items = items.filter((i) => visitorFavIds.has(i.id));
+      }
+
+      items.sort((a, b) => {
         if (publicPinOnTop) {
           const ap = a.pinned ? 1 : 0;
           const bp = b.pinned ? 1 : 0;
@@ -2913,11 +3179,12 @@
         return publicSortDir === "desc" ? diff : -diff;
       });
 
-      setDockBadge(vPublicBadge, items.length);
-      publicControls.classList.toggle("hidden", items.length === 0);
-
       if (!items.length) {
-        publicList.innerHTML = `<div class="empty-state">Yayınlanan cevap yok.</div>`;
+        publicList.innerHTML = `<div class="empty-state">${
+          publicFavOnly && totalCount > 0
+            ? "Favorilediğin herkese açık cevap yok."
+            : "Yayınlanan cevap yok."
+        }</div>`;
         return;
       }
 
@@ -2933,6 +3200,10 @@
       try {
         const snap = await getDocs(collection(db, "inboxes", askerToken, "questions"));
         myQuestionsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const validAnsIds = new Set(
+          myQuestionsCache.filter((i) => i.status === "answered" && i.answer).map((i) => i.id)
+        );
+        pruneLocalIdSet(STORAGE_SEEN_MY_ANS_KEY, seenMyAnswerIds, validAnsIds);
         renderMyQuestions();
         return true;
       } catch (err) {
@@ -2951,6 +3222,8 @@
       try {
         const snap = await getDocs(collection(db, "public_qa"));
         publicQuestionsCache = snap.docs.map((d) => ({ id: d.id, isPublic: true, ...d.data() }));
+        const validPubIds = new Set(publicQuestionsCache.map((i) => i.id));
+        pruneLocalIdSet(STORAGE_SEEN_PUB_KEY, seenPublicIds, validPubIds);
         renderPublicQuestions();
         return true;
       } catch (err) {
@@ -2999,12 +3272,13 @@
     const aTabGroups = document.getElementById("aTabGroups");
     const aTabSettings = document.getElementById("aTabSettings");
     const adminPendingBadge = document.getElementById("adminPendingBadge");
-    const adminAnsweredBadge = document.getElementById("adminAnsweredBadge");
 
     const adminSearchInput = document.getElementById("adminSearchInput");
     const adminFilterToggleBtn = document.getElementById("adminFilterToggleBtn");
     const adminFilterDot = document.getElementById("adminFilterDot");
     const adminFilterTray = document.getElementById("adminFilterTray");
+    const adminFavFilterBtn = document.getElementById("adminFavFilterBtn");
+    const adminFavCountEl = document.getElementById("adminFavCount");
     const adminGroupChips = document.getElementById("adminGroupChips");
     const adminSortBtn = document.getElementById("adminSortBtn");
     const adminFilterMeta = document.getElementById("adminFilterMeta");
@@ -3029,10 +3303,14 @@
     let adminSessions = [];
     let adminCodeMetaMap = {};
     let activeGroups = [];
+    let adminFavoriteIds = new Set();
+    let adminFavSyncInFlight = false;
+    let adminFavSyncDirty = false;
     let siteSettings = { acceptingQuestions: true, closedMessage: CFG.kapaliMesaj };
     let adminSection = "pending";
     let adminGroupFilterVal = "__ALL__";
     let adminSortDir = "desc";
+    let adminFavOnly = false;
     let adminFilterTrayOpen = false;
     let openAdminEditIds = new Set();
     let focusAdminEditId = "";
@@ -3041,6 +3319,54 @@
     let focusMembersInputNext = false;
     let bulkDeleteMode = null;
     let adminLoadPromise = null;
+
+    function buildAdminFavsDocPayload(sourceSet = adminFavoriteIds) {
+      const validIds = new Set(adminItems.map((i) => i.id));
+      const cleanIds = Array.from(sourceSet).filter((id) => validIds.has(id));
+      return {
+        archived: true,
+        system: true,
+        favIds: cleanIds,
+        updatedAt: serverTimestamp()
+      };
+    }
+
+    async function flushAdminFavorites() {
+      if (!db || !auth || !auth.currentUser || auth.currentUser.isAnonymous) return;
+      if (adminFavSyncInFlight) {
+        adminFavSyncDirty = true;
+        return;
+      }
+
+      adminFavSyncInFlight = true;
+      let syncFailed = false;
+      try {
+        do {
+          adminFavSyncDirty = false;
+          await setDoc(doc(db, "admin_code_meta", ADMIN_FAVS_DOC_ID), buildAdminFavsDocPayload());
+        } while (adminFavSyncDirty);
+      } catch (err) {
+        console.error(err);
+        syncFailed = true;
+        showToast("Favori kaydedilemedi.");
+      } finally {
+        adminFavSyncInFlight = false;
+      }
+
+      if (syncFailed) {
+        await loadAdminAll(false);
+      }
+    }
+
+    function toggleAdminFavorite(id) {
+      if (!id) return;
+      const added = !adminFavoriteIds.has(id);
+      if (added) adminFavoriteIds.add(id);
+      else adminFavoriteIds.delete(id);
+      renderAdminQuestions();
+      showToast(added ? "Favorilerine eklendi." : "Favorilerinden çıkarıldı.");
+      flushAdminFavorites();
+    }
 
     function closeBulkConfirm() {
       bulkDeleteMode = null;
@@ -3066,6 +3392,14 @@
 
     adminFilterToggleBtn.addEventListener("click", () => setAdminFilterTrayOpen(!adminFilterTrayOpen));
 
+    adminFavFilterBtn.addEventListener("click", () => {
+      adminFavOnly = !adminFavOnly;
+      adminFavFilterBtn.classList.toggle("fav-active", adminFavOnly);
+      adminFavFilterBtn.setAttribute("aria-pressed", String(adminFavOnly));
+      syncAdminFilterButtonState();
+      renderAdminQuestions();
+    });
+
     adminSortBtn.addEventListener("click", () => {
       adminSortDir = adminSortDir === "desc" ? "asc" : "desc";
       adminSortBtn.textContent = adminSortDir === "desc" ? "En yeni ↓" : "En eski ↑";
@@ -3074,7 +3408,7 @@
     });
 
     function syncAdminFilterButtonState() {
-      const active = adminGroupFilterVal !== "__ALL__" || adminSortDir !== "desc";
+      const active = adminGroupFilterVal !== "__ALL__" || adminSortDir !== "desc" || adminFavOnly;
       adminFilterToggleBtn.classList.toggle("has-filter", active);
       adminFilterDot.classList.toggle("hidden", !active);
     }
@@ -3139,7 +3473,10 @@
       adminSearchInput.value = "";
       adminGroupFilterVal = "__ALL__";
       adminSortDir = "desc";
+      adminFavOnly = false;
       adminSortBtn.textContent = "En yeni ↓";
+      adminFavFilterBtn.classList.remove("fav-active");
+      adminFavFilterBtn.setAttribute("aria-pressed", "false");
       syncAdminFilterButtonState();
       renderAdminGroupChips();
       renderAdminQuestions();
@@ -3153,8 +3490,13 @@
       adminSearchInput.value = "";
       adminGroupFilterVal = "__ALL__";
       adminSortDir = "desc";
+      adminFavOnly = false;
       adminSortBtn.textContent = "En yeni ↓";
+      adminFavFilterBtn.classList.remove("fav-active");
+      adminFavFilterBtn.setAttribute("aria-pressed", "false");
       syncAdminFilterButtonState();
+      adminFavoriteIds = new Set();
+      adminFavSyncDirty = false;
       openMembersGroupCode = "";
       openAdminEditIds.clear();
       focusAdminEditId = "";
@@ -3298,15 +3640,15 @@
             footer: "#8b8378"
           }
         : {
-            bg: "#ede9df",
-            cardTop: "#f3efe6",
-            cardBottom: "#fcfbf8",
-            divider: "#e0dad0",
-            border: "#d5cec2",
+            bg: "#efeeea",
+            cardTop: "#f4f3ef",
+            cardBottom: "#ffffff",
+            divider: "#e3e1db",
+            border: "#d8d5ce",
             accent: "#a84a2e",
-            qText: "#312c27",
+            qText: "#312d29",
             aText: "#181513",
-            footer: "#7a7267"
+            footer: "#77726a"
           };
 
       const serifStack = '"Newsreader", Georgia, "Times New Roman", serif';
@@ -3564,7 +3906,8 @@
             .map((d) => ({ id: d.id, ref: d.ref, ...d.data() }))
             .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
 
-          pruneStaleDrafts(new Set(adminItems.map((i) => i.id)));
+          const validIdSet = new Set(adminItems.map((i) => i.id));
+          pruneStaleDrafts(validIdSet);
 
           const adminUid = auth && auth.currentUser ? auth.currentUser.uid : "";
           adminSessions = sessSnap.docs
@@ -3573,11 +3916,26 @@
 
           adminCodeMetaMap = {};
           const rawActive = [];
+          const loadedFavs = new Set();
+
           metaSnap.docs.forEach((d) => {
+            if (d.id === ADMIN_FAVS_DOC_ID) {
+              const rawFavIds = d.data().favIds;
+              if (Array.isArray(rawFavIds)) {
+                rawFavIds.forEach((id) => {
+                  if (typeof id === "string" && validIdSet.has(id)) loadedFavs.add(id);
+                });
+              }
+              return;
+            }
             const data = { code: d.id, ...d.data() };
             adminCodeMetaMap[d.id] = data;
-            if (!data.archived) rawActive.push(data);
+            if (!data.archived && !data.system) rawActive.push(data);
           });
+
+          if (!adminFavSyncInFlight) {
+            adminFavoriteIds = loadedFavs;
+          }
           activeGroups = sortActiveGroups(rawActive);
 
           siteSettings = {
@@ -3587,7 +3945,6 @@
 
           const pendingCount = adminItems.filter((i) => i.status !== "answered").length;
           setDockBadge(adminPendingBadge, pendingCount);
-          setDockBadge(adminAnsweredBadge, adminItems.length - pendingCount);
 
           renderAdminGroupChips();
           renderAdminQuestions();
@@ -3686,10 +4043,15 @@
         showingPending ? item.status !== "answered" : item.status === "answered"
       );
 
+      const favCountInTab = baseList.filter((item) => adminFavoriteIds.has(item.id)).length;
+      setOptionalCount(adminFavCountEl, favCountInTab);
+
       const query = adminSearchInput.value.trim().toLocaleLowerCase("tr-TR");
 
       const filtered = baseList
         .filter((item) => {
+          if (adminFavOnly && !adminFavoriteIds.has(item.id)) return false;
+
           if (adminGroupFilterVal === "__NONE__") {
             if (item.groupCode) return false;
           } else if (adminGroupFilterVal !== "__ALL__") {
@@ -3709,10 +4071,11 @@
           return adminSortDir === "desc" ? diff : -diff;
         });
 
-      const isFiltered = Boolean(query) || adminGroupFilterVal !== "__ALL__" || adminSortDir !== "desc";
+      const isFiltered = Boolean(query) || adminGroupFilterVal !== "__ALL__" || adminSortDir !== "desc" || adminFavOnly;
       adminFilterMeta.classList.toggle("hidden", !isFiltered);
       if (isFiltered) {
         const parts = [];
+        if (adminFavOnly) parts.push("Favoriler");
         const grpLabel = getActiveAdminGroupLabel();
         if (grpLabel) parts.push(grpLabel);
         if (adminSortDir === "asc") parts.push("En eski");
@@ -3722,11 +4085,13 @@
 
       if (!filtered.length) {
         adminList.innerHTML = `<div class="empty-state">${
-          isFiltered
-            ? "Eşleşen kayıt yok."
-            : showingPending
-              ? "Bekleyen soru yok."
-              : "Cevaplanan soru yok."
+          adminFavOnly && !query && adminGroupFilterVal === "__ALL__"
+            ? "Bu sekmede favori mesaj yok."
+            : isFiltered
+              ? "Eşleşen kayıt yok."
+              : showingPending
+                ? "Bekleyen soru yok."
+                : "Cevaplanan soru yok."
         }</div>`;
         return;
       }
@@ -3735,6 +4100,7 @@
 
       filtered.forEach((item) => {
         const isAnswered = item.status === "answered";
+        const isFav = adminFavoriteIds.has(item.id);
         const savedDraft = getDraft(item.id);
         const hasActiveDraft = savedDraft !== null && savedDraft !== (item.answer || "");
         const initialReplyText = hasActiveDraft ? savedDraft : (item.answer || "");
@@ -3756,12 +4122,21 @@
           : "";
 
         const pinTag = isAnswered && item.isPublic && item.pinned
-          ? `<span class="tag tag-brand">Sabit</span>`
+          ? `<span class="tag tag-brand">${PIN_SVG}<span>Sabit</span></span>`
+          : "";
+
+        const favTag = isFav
+          ? `<span class="tag tag-fav">${STAR_SVG}<span>Favori</span></span>`
           : "";
 
         const timeText = isAnswered
           ? formatDate(item.answeredAt || item.createdAt)
           : formatElapsed(item.createdAt);
+
+        const adminFavBtnHtml =
+          `<button type="button" class="fav-icon-btn a-fav-btn ${isFav ? "is-fav" : ""}" ` +
+            `aria-pressed="${isFav}" aria-label="${isFav ? "Favorilerinden çıkar" : "Favorilerine ekle"}" ` +
+            `title="${isFav ? "Favorilerinden çıkar" : "Favorilerine ekle"}">${STAR_SVG}</button>`;
 
         const compactAnswerHtml = isAnswered && !isEditing
           ? `<div class="qa-bottom">` +
@@ -3805,14 +4180,15 @@
         card.innerHTML =
           `<div class="qa-top">` +
             `<div class="qa-meta">` +
-              `<span class="tag-group">${pinTag}${isAnswered ? statusTag : prefTag}</span>` +
-              `<span class="qa-date" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(timeText)}</span>` +
+              `<span class="tag-group">${favTag}${pinTag}${isAnswered ? statusTag : prefTag}</span>` +
+              `<span class="qa-meta-right"><span class="qa-date" title="${escapeHtml(formatDate(item.createdAt))}">${escapeHtml(timeText)}</span>${adminFavBtnHtml}</span>` +
             `</div>` +
             `<p class="qa-q-text qa-q-admin">${escapeHtml(item.question)}</p>` +
           `</div>` +
           compactAnswerHtml +
           editorHtml;
 
+        const favBtn = card.querySelector(".a-fav-btn");
         const revealBtn = card.querySelector(".reveal-src-btn");
         const secretBox = card.querySelector(".secret-box");
         const delBtn = card.querySelector(".del-btn");
@@ -3828,6 +4204,11 @@
           if (pinBtn) pinBtn.disabled = busy;
           if (pngBtn) pngBtn.disabled = busy;
           if (editOpenBtn) editOpenBtn.disabled = busy;
+          if (favBtn) favBtn.disabled = busy;
+        }
+
+        if (favBtn) {
+          favBtn.addEventListener("click", () => toggleAdminFavorite(item.id));
         }
 
         if (revealBtn && secretBox) {
@@ -3963,7 +4344,14 @@
               const batch = writeBatch(db);
               batch.delete(item.ref);
               batch.delete(doc(db, "public_qa", item.id));
+              const hadFav = adminFavoriteIds.has(item.id);
+              if (hadFav) {
+                const nextFavs = new Set(adminFavoriteIds);
+                nextFavs.delete(item.id);
+                batch.set(doc(db, "admin_code_meta", ADMIN_FAVS_DOC_ID), buildAdminFavsDocPayload(nextFavs));
+              }
               await batch.commit();
+              if (hadFav) adminFavoriteIds.delete(item.id);
               clearDraft(item.id);
               openAdminEditIds.delete(item.id);
               showToast("Silindi.");
@@ -4375,7 +4763,7 @@
         renewBox.addEventListener("submit", async (e) => {
           e.preventDefault();
           const newCode = normalizeCode(renewInput.value);
-          if (!isValidCodeFormat(newCode)) {
+          if (!isValidCodeFormat(newCode) || newCode === ADMIN_FAVS_DOC_ID) {
             showToast("Geçersiz kod: en az 3 karakter (a-z, 0-9, - veya _).");
             return;
           }
@@ -4532,7 +4920,7 @@
         showToast("Grup adı en az 2 karakter olmalı.");
         return;
       }
-      if (!isValidCodeFormat(code)) {
+      if (!isValidCodeFormat(code) || code === ADMIN_FAVS_DOC_ID) {
         showToast("Kod en az 3 karakter ve sadece a-z, 0-9, - veya _ olmalı.");
         return;
       }
@@ -4607,8 +4995,9 @@
         const vis = item.status === "answered"
           ? (item.isPublic ? (item.pinned ? "Herkese Açık (Sabit)" : "Herkese Açık") : "Özel")
           : "Bekliyor";
+        const favSuffix = adminFavoriteIds.has(item.id) ? " | Favori" : "";
         return [
-          `#${idx + 1} | ${formatDate(item.createdAt)} | ${vis}`,
+          `#${idx + 1} | ${formatDate(item.createdAt)} | ${vis}${favSuffix}`,
           `Soru: ${item.question}`,
           `Cevap: ${item.answer || "(Henüz cevaplanmadı)"}`,
           "----------------------------------------"
@@ -4633,6 +5022,7 @@
           visibilityPref: item.visibilityPref,
           isPublic: Boolean(item.isPublic),
           pinned: Boolean(item.pinned),
+          adminFavorite: adminFavoriteIds.has(item.id),
           groupCode: item.groupCode || null,
           groupLabel: (meta && meta.label) || null,
           groupMembers: getGroupMembers(meta),
@@ -4684,6 +5074,8 @@
 
       try {
         let deletedCount = 0;
+        const nextFavs = new Set(adminFavoriteIds);
+        let favChanged = false;
 
         for (let i = 0; i < targets.length; i += 200) {
           const chunk = targets.slice(i, i + 200);
@@ -4691,9 +5083,12 @@
           chunk.forEach((item) => {
             batch.delete(item.ref);
             batch.delete(doc(db, "public_qa", item.id));
-            clearDraft(item.id);
           });
           await batch.commit();
+          chunk.forEach((item) => {
+            clearDraft(item.id);
+            if (nextFavs.delete(item.id)) favChanged = true;
+          });
           deletedCount += chunk.length;
         }
 
@@ -4706,7 +5101,21 @@
             await batch.commit();
             deletedCount += chunk.length;
           }
+          if (nextFavs.size > 0) {
+            nextFavs.clear();
+            favChanged = true;
+          }
           clearAllDrafts();
+        }
+
+        if (favChanged) {
+          await setDoc(doc(db, "admin_code_meta", ADMIN_FAVS_DOC_ID), {
+            archived: true,
+            system: true,
+            favIds: Array.from(nextFavs),
+            updatedAt: serverTimestamp()
+          });
+          adminFavoriteIds = nextFavs;
         }
 
         closeBulkConfirm();
@@ -4784,6 +5193,7 @@
         gateView.classList.add("hidden");
         publicView.classList.remove("hidden");
         document.title = CFG.baslik;
+        updateVisitorHeader();
         syncDockLayout();
         return;
       }
