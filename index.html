@@ -1329,6 +1329,48 @@
       margin-bottom: 6px;
     }
 
+    .group-row-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .move-icon-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .move-icon-btn:hover:not(:disabled) {
+      background: var(--surface-muted);
+    }
+
+    .move-icon-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .move-icon-btn svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .group-actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     .group-members-preview {
       font-size: 12.5px;
       color: var(--muted);
@@ -2111,6 +2153,8 @@
 
     const PIN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>`;
     const STAR_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>`;
+    const ARROW_UP_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>`;
+    const ARROW_DOWN_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>`;
 
     const visitorHeader = document.getElementById("visitorHeader");
     const siteTitleEl = document.getElementById("siteTitle");
@@ -2409,10 +2453,6 @@
         hour: "2-digit",
         minute: "2-digit"
       });
-    }
-
-    function formatElapsed(ts) {
-      return formatElapsedMs(tsMillis(ts));
     }
 
     function refreshElapsedLabels(rootEl) {
@@ -4643,17 +4683,23 @@
         row.innerHTML =
           `<div class="group-row-top">` +
             `<div><strong>${escapeHtml(grp.label || "Adsız Grup")}</strong><span class="code-mono" style="margin-left: 6px;">${escapeHtml(grp.code)}</span></div>` +
-            `<span class="tag ${grp.active ? "tag-ok" : "tag-warn"}">${grp.active ? "Aktif" : "Durduruldu"}</span>` +
+            `<div class="group-row-right">` +
+              `<button type="button" class="move-icon-btn move-btn move-up-btn" aria-label="Yukarı taşı" title="Yukarı taşı" ${idx === 0 ? "disabled" : ""}>${ARROW_UP_SVG}</button>` +
+              `<button type="button" class="move-icon-btn move-btn move-down-btn" aria-label="Aşağı taşı" title="Aşağı taşı" ${idx === activeGroups.length - 1 ? "disabled" : ""}>${ARROW_DOWN_SVG}</button>` +
+              `<span class="tag ${grp.active ? "tag-ok" : "tag-warn"}">${grp.active ? "Aktif" : "Durduruldu"}</span>` +
+            `</div>` +
           `</div>` +
           `<p class="group-members-preview">${escapeHtml(previewText)}</p>` +
-          `<div class="row-actions">` +
-            `<button type="button" class="btn-secondary btn-sm move-btn move-up-btn" ${idx === 0 ? "disabled" : ""}>Yukarı</button>` +
-            `<button type="button" class="btn-secondary btn-sm move-btn move-down-btn" ${idx === activeGroups.length - 1 ? "disabled" : ""}>Aşağı</button>` +
-            `<button type="button" class="btn-secondary btn-sm members-open-btn ${isMembersOpen ? "active" : ""}">Kişiler (${members.length})</button>` +
-            `<button type="button" class="btn-secondary btn-sm rename-open-btn">Adı Düzenle</button>` +
-            `<button type="button" class="btn-secondary btn-sm renew-open-btn">Kodu Yenile</button>` +
-            `<button type="button" class="btn-secondary btn-sm toggle-code-btn">${grp.active ? "Durdur" : "Aktif Et"}</button>` +
-            `<button type="button" class="btn-danger btn-sm delete-code-btn">Sil</button>` +
+          `<div class="group-actions-stack">` +
+            `<div class="row-actions">` +
+              `<button type="button" class="btn-secondary btn-sm members-open-btn ${isMembersOpen ? "active" : ""}">Kişiler (${members.length})</button>` +
+              `<button type="button" class="btn-secondary btn-sm rename-open-btn">Adı Düzenle</button>` +
+            `</div>` +
+            `<div class="row-actions">` +
+              `<button type="button" class="btn-secondary btn-sm renew-open-btn">Kodu Yenile</button>` +
+              `<button type="button" class="btn-secondary btn-sm toggle-code-btn">${grp.active ? "Durdur" : "Aktif Et"}</button>` +
+              `<button type="button" class="btn-danger btn-sm delete-code-btn">Sil</button>` +
+            `</div>` +
           `</div>` +
           `<div class="inline-edit-box members-box ${isMembersOpen ? "" : "hidden"}">` +
             `<form class="member-add-form">` +
