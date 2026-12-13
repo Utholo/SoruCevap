@@ -2,7 +2,8 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-visual" />
+  <meta id="themeColorMeta" name="theme-color" content="#f7f6f3" />
   <title>Giriş</title>
 
   <script>
@@ -11,6 +12,8 @@
         var savedTheme = localStorage.getItem("anonim_qa_theme_v1");
         if (savedTheme === "dark" || savedTheme === "light") {
           document.documentElement.setAttribute("data-theme", savedTheme);
+          var meta = document.getElementById("themeColorMeta");
+          if (meta) meta.setAttribute("content", savedTheme === "dark" ? "#111110" : "#f7f6f3");
         }
       } catch (_) {}
     })();
@@ -38,18 +41,25 @@
 
   <style>
     :root {
+      color-scheme: light;
       --bg: #f7f6f3;
       --surface: #ffffff;
-      --surface-muted: #f1efe9;
-      --border: #e4e2da;
-      --border-strong: #cfcbb9;
-      --text: #1c1b19;
-      --muted: #6e6a62;
-      --accent: #1c1b19;
+      --surface-muted: #f0eee8;
+      --surface-input: #ffffff;
+      --surface-inactive: #eeece6;
+      --surface-active: #ffffff;
+      --surface-btn: #ffffff;
+      --border: #e3e0d7;
+      --border-strong: #c8c3b5;
+      --text: #1a1917;
+      --muted: #5e5a52;
+      --placeholder: #7a766d;
+      --accent: #1a1917;
       --accent-text: #ffffff;
       --danger: #991b1b;
       --danger-bg: #fef2f2;
       --danger-border: #fecaca;
+      --danger-solid: #991b1b;
       --warn-text: #78350f;
       --warn-bg: #fffbeb;
       --warn-border: #fde68a;
@@ -63,27 +73,34 @@
     }
 
     [data-theme="dark"] {
-      --bg: #161614;
-      --surface: #1f1f1c;
-      --surface-muted: #282723;
-      --border: #34332e;
-      --border-strong: #4a4840;
-      --text: #efede8;
-      --muted: #a19d94;
-      --accent: #efede8;
-      --accent-text: #161614;
-      --danger: #fca5a5;
-      --danger-bg: #2f1717;
-      --danger-border: #5c2626;
-      --warn-text: #fcd34d;
-      --warn-bg: #2c2414;
-      --warn-border: #59461e;
-      --ok-text: #86efac;
-      --ok-bg: #14291d;
-      --ok-border: #244f35;
-      --pin-text: #93c5fd;
-      --pin-bg: #162233;
-      --pin-border: #284266;
+      color-scheme: dark;
+      --bg: #111110;
+      --surface: #1b1b19;
+      --surface-muted: #242421;
+      --surface-input: #141412;
+      --surface-inactive: #171715;
+      --surface-active: #2c2b27;
+      --surface-btn: #242421;
+      --border: #33322d;
+      --border-strong: #525048;
+      --text: #f5f4f0;
+      --muted: #c2beb4;
+      --placeholder: #949086;
+      --accent: #f0eee8;
+      --accent-text: #141412;
+      --danger: #ffb3b3;
+      --danger-bg: #361919;
+      --danger-border: #783232;
+      --danger-solid: #b91c1c;
+      --warn-text: #fde272;
+      --warn-bg: #302511;
+      --warn-border: #6e5420;
+      --ok-text: #96f2b8;
+      --ok-bg: #142c1d;
+      --ok-border: #2c6140;
+      --pin-text: #a6d1ff;
+      --pin-bg: #16263b;
+      --pin-border: #315382;
     }
 
     * {
@@ -91,14 +108,29 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      background-color: var(--bg);
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: 100%;
       line-height: 1.55;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
+    }
+
+    button,
+    input,
+    textarea,
+    select {
+      touch-action: manipulation;
     }
 
     .container {
@@ -112,7 +144,8 @@
     }
 
     .gate-wrap {
-      min-height: 82vh;
+      min-height: 76vh;
+      min-height: 76svh;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -232,20 +265,37 @@
     input[type="password"],
     select {
       width: 100%;
-      background: var(--surface);
+      background: var(--surface-input);
       color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 15.5px;
+      font-size: 16px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s;
     }
 
+    select option {
+      background-color: var(--surface);
+      color: var(--text);
+    }
+
+    textarea::placeholder,
+    input::placeholder {
+      color: var(--placeholder);
+      opacity: 1;
+    }
+
     textarea {
       min-height: 112px;
       resize: vertical;
+    }
+
+    @media (pointer: coarse) {
+      textarea {
+        resize: none;
+      }
     }
 
     textarea:focus,
@@ -289,19 +339,23 @@
     }
 
     .seg-btn {
-      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-inactive);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
-      padding: 9px 8px;
-      font-size: 13px;
+      padding: 9px 6px;
+      font-size: 12.5px;
       font-weight: 600;
+      line-height: 1.25;
       cursor: pointer;
       text-align: center;
     }
 
     .seg-btn.active {
-      background: var(--surface);
+      background: var(--surface-active);
       border-color: var(--text);
       color: var(--text);
     }
@@ -314,7 +368,7 @@
 
     .draft-indicator {
       margin: 6px 2px 0;
-      font-size: 11.5px;
+      font-size: 12px;
       color: var(--muted);
     }
 
@@ -325,7 +379,7 @@
       border: 1px solid var(--accent);
       border-radius: 8px;
       padding: 11px 14px;
-      font-size: 14.5px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -336,7 +390,7 @@
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--surface-btn);
       color: var(--text);
       border: 1px solid var(--border-strong);
       border-radius: 8px;
@@ -381,9 +435,9 @@
     }
 
     .btn-danger-solid {
-      background: #991b1b;
+      background: var(--danger-solid);
       color: #ffffff;
-      border: 1px solid #991b1b;
+      border: 1px solid var(--danger-solid);
       border-radius: 8px;
       padding: 10px 14px;
       font-size: 13.5px;
@@ -419,19 +473,24 @@
 
     .tab-btn {
       flex: 1;
-      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      background: var(--surface-inactive);
       border: 1px solid var(--border);
       color: var(--muted);
       border-radius: 8px;
-      padding: 9px 8px;
+      padding: 10px 8px;
       font-size: 13px;
       font-weight: 600;
+      line-height: 1.25;
       cursor: pointer;
       text-align: center;
     }
 
     .tab-btn.active {
-      background: var(--surface);
+      background: var(--surface-active);
       border-color: var(--text);
       color: var(--text);
     }
@@ -500,7 +559,7 @@
       font-weight: 600;
       padding: 3px 8px;
       border-radius: 6px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-strong);
       background: var(--surface-muted);
       color: var(--text);
     }
@@ -532,6 +591,7 @@
       margin: 0;
       font-size: 15px;
       font-weight: 500;
+      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -543,6 +603,7 @@
       border-left: 2px solid var(--text);
       border-radius: 4px 8px 8px 4px;
       font-size: 14.5px;
+      color: var(--text);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -640,8 +701,9 @@
     .code-mono {
       font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 12.5px;
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: var(--surface-input);
+      color: var(--text);
+      border: 1px solid var(--border-strong);
       padding: 2px 6px;
       border-radius: 5px;
     }
@@ -664,7 +726,7 @@
     .member-add-form input {
       flex: 1;
       padding: 8px 10px;
-      font-size: 14.5px;
+      font-size: 16px;
     }
 
     .member-add-form button {
@@ -725,6 +787,7 @@
       font-weight: 750;
       letter-spacing: -0.02em;
       line-height: 1.15;
+      color: var(--text);
     }
 
     .stat-label {
@@ -833,13 +896,13 @@
         <nav class="nav-grid-4" aria-label="Bölümler">
           <button type="button" id="vTabAsk" class="tab-btn active">Soru Sor</button>
           <button type="button" id="vTabPending" class="tab-btn">
-            Bekleyenlerim (<span id="vPendingCount">0</span>)
+            <span>Bekleyenlerim</span> (<span id="vPendingCount">0</span>)
           </button>
           <button type="button" id="vTabAnswered" class="tab-btn">
-            Cevaplananlarım (<span id="vAnsweredCount">0</span>)
+            <span>Cevaplananlarım</span> (<span id="vAnsweredCount">0</span>)
           </button>
           <button type="button" id="vTabPublic" class="tab-btn">
-            Herkese Açık (<span id="vPublicCount">0</span>)
+            <span>Herkese Açık</span> (<span id="vPublicCount">0</span>)
           </button>
         </nav>
 
@@ -962,10 +1025,10 @@
           <div class="tabs-bar">
             <div class="tabs">
               <button type="button" id="adminTabPending" class="tab-btn active">
-                Bekleyen (<span id="adminPendingCount">0</span>)
+                <span>Bekleyen</span> (<span id="adminPendingCount">0</span>)
               </button>
               <button type="button" id="adminTabAnswered" class="tab-btn">
-                Cevaplanan (<span id="adminAnsweredCount">0</span>)
+                <span>Cevaplanan</span> (<span id="adminAnsweredCount">0</span>)
               </button>
             </div>
           </div>
@@ -1057,15 +1120,17 @@
               <p class="hint-text">
                 Kodlar en az 3 karakter olmalı; yalnızca İngilizce harf, rakam, tire (-) ve alt çizgi (_) içerebilir.
               </p>
-              <div class="field-group">
-                <label class="field-label" for="newGroupLabel">Grup adı (sadece sen görürsün)</label>
-                <input id="newGroupLabel" type="text" placeholder="Örn: Yakın Çevre" maxlength="40" />
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="newGroupCode">Grup kodu</label>
-                <input id="newGroupCode" type="text" placeholder="Örn: k7m9-p2x4" maxlength="32" autocapitalize="none" spellcheck="false" />
-              </div>
-              <button type="button" id="addGroupBtn" class="btn-primary">Yeni grup kodu ekle</button>
+              <form id="addGroupForm">
+                <div class="field-group">
+                  <label class="field-label" for="newGroupLabel">Grup adı (sadece sen görürsün)</label>
+                  <input id="newGroupLabel" type="text" placeholder="Örn: Yakın Çevre" maxlength="40" />
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="newGroupCode">Grup kodu</label>
+                  <input id="newGroupCode" type="text" placeholder="Örn: k7m9-p2x4" maxlength="32" autocapitalize="none" spellcheck="false" />
+                </div>
+                <button type="submit" id="addGroupBtn" class="btn-primary">Yeni grup kodu ekle</button>
+              </form>
             </div>
 
             <div class="card">
@@ -1190,6 +1255,10 @@
     function applyTheme(theme) {
       currentTheme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", currentTheme);
+      const themeMeta = document.getElementById("themeColorMeta");
+      if (themeMeta) {
+        themeMeta.setAttribute("content", currentTheme === "dark" ? "#111110" : "#f7f6f3");
+      }
       try { localStorage.setItem(STORAGE_THEME_KEY, currentTheme); } catch (_) {}
       document.getElementById("vThemeLightBtn").classList.toggle("active", currentTheme === "light");
       document.getElementById("vThemeDarkBtn").classList.toggle("active", currentTheme === "dark");
@@ -1252,6 +1321,18 @@
         delete map[id];
         writeDrafts(map);
       }
+    }
+
+    function pruneStaleDrafts(validIdSet) {
+      const map = readDrafts();
+      let changed = false;
+      Object.keys(map).forEach((k) => {
+        if (!validIdSet.has(k)) {
+          delete map[k];
+          changed = true;
+        }
+      });
+      if (changed) writeDrafts(map);
     }
 
     function clearAllDrafts() {
@@ -1359,14 +1440,24 @@
     const gateCheckingMsg = document.getElementById("gateCheckingMsg");
     const publicView = document.getElementById("publicView");
     const adminView = document.getElementById("adminView");
+    const submitBtn = document.getElementById("submitBtn");
 
     let gateUnlocked = false;
     let verifiedGroupCode = "";
     let sessionUid = "";
     let verifyingAccess = false;
     let authInitialized = false;
+    let cooldownInterval = null;
+
+    function resetCooldown() {
+      clearInterval(cooldownInterval);
+      cooldownInterval = null;
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Gönder";
+    }
 
     function showGateForm() {
+      resetCooldown();
       gateUnlocked = false;
       verifiedGroupCode = "";
       sessionUid = "";
@@ -1382,6 +1473,7 @@
     }
 
     function showGateWrongCode() {
+      resetCooldown();
       gateUnlocked = false;
       verifiedGroupCode = "";
       sessionUid = "";
@@ -1540,6 +1632,7 @@
     let visitorTab = "ask";
     let visitorAnsweredFilter = "all";
     let myQuestionsCache = [];
+    let isRefreshingVisitor = false;
 
     function setVisitorSettingsOpen(open) {
       visitorSettingsOpen = Boolean(open);
@@ -1585,13 +1678,11 @@
     const visPrivateBtn = document.getElementById("visPrivateBtn");
     const visPublicBtn = document.getElementById("visPublicBtn");
     const visHint = document.getElementById("visHint");
-    const submitBtn = document.getElementById("submitBtn");
     const questionFormCard = document.getElementById("questionFormCard");
     const closedNoticeCard = document.getElementById("closedNoticeCard");
     const closedNoticeText = document.getElementById("closedNoticeText");
 
     let selectedVisibility = "private";
-    let cooldownInterval = null;
 
     questionInput.addEventListener("input", () => {
       charCount.textContent = `${questionInput.value.length} / ${MAX_LEN}`;
@@ -1628,9 +1719,7 @@
       cooldownInterval = setInterval(() => {
         left -= 1;
         if (left <= 0) {
-          clearInterval(cooldownInterval);
-          submitBtn.disabled = false;
-          submitBtn.textContent = "Gönder";
+          resetCooldown();
         } else {
           submitBtn.textContent = `Yeni soru için ${left} sn`;
         }
@@ -1890,10 +1979,20 @@
     }
 
     async function loadVisitorAll() {
-      await Promise.all([loadVisitorSiteSettings(), loadMyQuestions(), loadPublicQuestions()]);
+      if (isRefreshingVisitor) return;
+      isRefreshingVisitor = true;
+      const btn = document.getElementById("refreshBtn");
+      btn.disabled = true;
+      try {
+        await Promise.all([loadVisitorSiteSettings(), loadMyQuestions(), loadPublicQuestions()]);
+      } finally {
+        isRefreshingVisitor = false;
+        btn.disabled = false;
+      }
     }
 
     document.getElementById("refreshBtn").addEventListener("click", async () => {
+      if (isRefreshingVisitor) return;
       showToast("Yenileniyor...");
       await loadVisitorAll();
     });
@@ -1940,6 +2039,7 @@
     let openMembersGroupCode = "";
     let focusMembersInputNext = false;
     let bulkDeleteMode = null;
+    let isRefreshingAdmin = false;
 
     function setGroupStatsVisible(visible) {
       groupStatsVisible = Boolean(visible);
@@ -2023,6 +2123,7 @@
       setAdminSettingsOpen(false);
       openMembersGroupCode = "";
       clearAllDrafts();
+      resetCooldown();
       if (auth) await signOut(auth);
       gateUnlocked = false;
       verifiedGroupCode = "";
@@ -2031,6 +2132,7 @@
     });
 
     document.getElementById("adminRefreshBtn").addEventListener("click", async () => {
+      if (isRefreshingAdmin) return;
       showToast("Yenileniyor...");
       await loadAdminAll(false);
     });
@@ -2092,22 +2194,22 @@
       const palette =
         currentCardTheme === "dark"
           ? {
-              bg: "#161614",
-              card: "#1f1f1c",
-              border: "#34332e",
-              text: "#efede8",
-              muted: "#a19d94",
-              ansBg: "#282723",
-              accent: "#efede8"
+              bg: "#111110",
+              card: "#1b1b19",
+              border: "#33322d",
+              text: "#f5f4f0",
+              muted: "#c2beb4",
+              ansBg: "#242421",
+              accent: "#f0eee8"
             }
           : {
               bg: "#f7f6f3",
               card: "#ffffff",
-              border: "#e4e2da",
-              text: "#1c1b19",
-              muted: "#6e6a62",
-              ansBg: "#f1efe9",
-              accent: "#1c1b19"
+              border: "#e3e0d7",
+              text: "#1a1917",
+              muted: "#5e5a52",
+              ansBg: "#f0eee8",
+              accent: "#1a1917"
             };
 
       const canvas = document.createElement("canvas");
@@ -2237,7 +2339,10 @@
 
     /* ---------- YÖNETİCİ VERİ YÜKLEME VE FİLTRE ---------- */
     async function loadAdminAll(isAuthCheck = false) {
-      if (!db) return false;
+      if (!db || isRefreshingAdmin) return false;
+      isRefreshingAdmin = true;
+      const refreshBtnEl = document.getElementById("adminRefreshBtn");
+      refreshBtnEl.disabled = true;
       try {
         const [qSnap, metaSnap, settingsSnap, sessSnap] = await Promise.all([
           getDocs(collectionGroup(db, "questions")),
@@ -2249,6 +2354,8 @@
         adminItems = qSnap.docs
           .map((d) => ({ id: d.id, ref: d.ref, ...d.data() }))
           .sort((a, b) => tsMillis(b.createdAt) - tsMillis(a.createdAt));
+
+        pruneStaleDrafts(new Set(adminItems.map((i) => i.id)));
 
         const adminUid = auth && auth.currentUser ? auth.currentUser.uid : "";
         adminSessions = sessSnap.docs
@@ -2282,6 +2389,9 @@
         if (isAuthCheck) return false;
         showToast("Veriler yüklenemedi.");
         return false;
+      } finally {
+        isRefreshingAdmin = false;
+        refreshBtnEl.disabled = false;
       }
     }
 
@@ -2472,6 +2582,14 @@
         const draftIndicator = card.querySelector(".draft-indicator");
         const saveBtn = card.querySelector(".save-btn");
         const delBtn = card.querySelector(".del-btn");
+        const pinBtn = card.querySelector(".pin-btn");
+        const pngBtn = card.querySelector(".png-btn");
+
+        function setCardBusy(busy) {
+          saveBtn.disabled = busy;
+          delBtn.disabled = busy;
+          if (pinBtn) pinBtn.disabled = busy;
+        }
 
         replyInput.addEventListener("input", () => {
           const val = replyInput.value;
@@ -2500,7 +2618,7 @@
             showToast("Kaydetmek için bir cevap yazmalısın.");
             return;
           }
-          saveBtn.disabled = true;
+          setCardBusy(true);
           saveBtn.textContent = "Kaydediliyor...";
 
           try {
@@ -2538,7 +2656,7 @@
             await loadAdminAll(false);
           } catch (err) {
             console.error(err);
-            saveBtn.disabled = false;
+            setCardBusy(false);
             saveBtn.textContent = isAnswered ? "Güncelle" : "Kaydet ve Cevapla";
             showToast("Kaydedilemedi.");
           }
@@ -2546,7 +2664,7 @@
 
         delBtn.addEventListener("click", async () => {
           if (!window.confirm("Bu soru hem senin panelinden hem soran kişinin ekranından kalıcı olarak silinecek. Onaylıyor musun?")) return;
-          delBtn.disabled = true;
+          setCardBusy(true);
           try {
             const batch = writeBatch(db);
             batch.delete(item.ref);
@@ -2557,15 +2675,14 @@
             await loadAdminAll(false);
           } catch (err) {
             console.error(err);
-            delBtn.disabled = false;
+            setCardBusy(false);
             showToast("Silinemedi.");
           }
         });
 
-        const pinBtn = card.querySelector(".pin-btn");
         if (pinBtn) {
           pinBtn.addEventListener("click", async () => {
-            pinBtn.disabled = true;
+            setCardBusy(true);
             try {
               const nextPinned = !Boolean(item.pinned);
               const now = serverTimestamp();
@@ -2591,13 +2708,12 @@
               await loadAdminAll(false);
             } catch (err) {
               console.error(err);
-              pinBtn.disabled = false;
+              setCardBusy(false);
               showToast("Sabitleme güncellenemedi.");
             }
           });
         }
 
-        const pngBtn = card.querySelector(".png-btn");
         if (pngBtn) {
           pngBtn.addEventListener("click", () => downloadAnswerCardPng(item));
         }
@@ -3148,7 +3264,8 @@
       }
     });
 
-    document.getElementById("addGroupBtn").addEventListener("click", async () => {
+    document.getElementById("addGroupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
       const label = document.getElementById("newGroupLabel").value.trim();
       const code = normalizeCode(document.getElementById("newGroupCode").value);
 
@@ -3354,6 +3471,7 @@
         authInitialized = true;
 
         if (!verifyingAccess && (!user || user.uid !== sessionUid)) {
+          resetCooldown();
           gateUnlocked = false;
           verifiedGroupCode = "";
           sessionUid = "";
